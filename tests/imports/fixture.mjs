@@ -35,8 +35,10 @@ function build(root, project, command) {
 
 export async function readBundle(directory) {
     const result = { js: '', css: '', assets: '' };
+
     for (const entry of await readdir(directory, { withFileTypes: true })) {
         const path = join(directory, entry.name);
+
         if (entry.isDirectory()) {
             const nested = await readBundle(path);
             result.js += nested.js;
@@ -44,11 +46,15 @@ export async function readBundle(directory) {
             result.assets += nested.assets;
         } else {
             const kind = extname(entry.name).slice(1);
-            if (kind === 'js' || kind === 'css')
+
+            if (kind === 'js' || kind === 'css') {
                 result[kind] += `\n${await readFile(path, 'utf8')}`;
-            else result.assets += `\n${path}`;
+            } else {
+                result.assets += `\n${path}`;
+            }
         }
     }
+
     return result;
 }
 
@@ -58,27 +64,43 @@ export async function createImportFixture(root, scenarios) {
         .filter((entry) => entry.isDirectory())
         .map((entry) => entry.name)
         .sort();
-    if (!componentNames.length) throw new Error('No public components found in src/components');
-    if (!scenarios.length) throw new Error('At least one bundle scenario is required');
+
+    if (!componentNames.length) {
+        throw new Error('No public components found in src/components');
+    }
+
+    if (!scenarios.length) {
+        throw new Error('At least one bundle scenario is required');
+    }
+
     const scenarioNames = new Set();
+
     for (const scenario of scenarios) {
-        if (!componentNames.includes(scenario.component))
+        if (!componentNames.includes(scenario.component)) {
             throw new Error(`Unknown component in import scenario: ${scenario.component}`);
-        if (scenarioNames.has(scenario.component))
-            throw new Error(`Duplicate import scenario: ${scenario.component}`);
-        scenarioNames.add(scenario.component);
+        }
+
+        const name = scenario.name ?? scenario.component;
+
+        if (scenarioNames.has(name)) {
+            throw new Error(`Duplicate import scenario: ${name}`);
+        }
+
+        scenarioNames.add(name);
     }
 
     await mkdir(join(root, '.cache'), { recursive: true });
     const directory = await mkdtemp(join(root, '.cache/component-imports-'));
     const cleanup = async () => {
         const target = resolve(directory);
+
         if (
             !target.startsWith(`${resolve(root, '.cache')}${sep}`) ||
             !basename(target).startsWith('component-imports-')
         ) {
             throw new Error(`Refusing to remove a path outside the import-test cache: ${target}`);
         }
+
         await rm(target, { recursive: true, force: true });
     };
     const library = join(directory, 'library');
@@ -89,6 +111,7 @@ export async function createImportFixture(root, scenarios) {
             recursive: true,
             filter: (source) => {
                 const path = relative(join(root, 'src'), source).replaceAll('\\', '/');
+
                 return (
                     !path.split('/').includes('docs') &&
                     !/\.(?:stories|docs|test|spec)\./.test(path) &&
@@ -144,7 +167,11 @@ export function ImportTestUnusedComponent() {
         );
         const components = resolved.map((component) => {
             const entry = metadata.exports[`./${component.name}`] ?? metadata.exports['./*'];
-            if (!entry?.types) throw new Error(`${component.name}: missing types export`);
+
+            if (!entry?.types) {
+                throw new Error(`${component.name}: missing types export`);
+            }
+
             return {
                 name: component.name,
                 module: fileURLToPath(component.module),
@@ -170,21 +197,24 @@ export function ImportTestUnusedComponent() {
         for (const scenario of scenarios) {
             await write(
                 consumer,
-                `src/${scenario.component}.tsx`,
+                `src/${scenario.name ?? scenario.component}.tsx`,
                 `${(scenario.cssImports ?? []).map((name) => `import '${metadata.name}/${name}';`).join('\n')}
-import { ${(scenario.imports ?? [scenario.component]).join(', ')} } from '${metadata.name}/${scenario.component}';
+import { ${(scenario.imports ?? [scenario.component]).join(', ')} } from '${metadata.name}${scenario.rootImport ? '' : `/${scenario.component}`}';
 import { createRoot } from 'react-dom/client';
 createRoot(document.getElementById('root')!).render(${scenario.render});
 `
             );
         }
+
         // Each environment has an independent compilation and output directory.
         const environments = Object.fromEntries(
             scenarios.map((scenario, index) => [
-                index === 0 ? 'client' : scenario.component,
+                index === 0 ? 'client' : (scenario.name ?? scenario.component),
                 {
-                    source: { entry: { index: `./src/${scenario.component}.tsx` } },
-                    output: { distPath: { root: `./dist/${scenario.component}` } },
+                    source: {
+                        entry: { index: `./src/${scenario.name ?? scenario.component}.tsx` },
+                    },
+                    output: { distPath: { root: `./dist/${scenario.name ?? scenario.component}` } },
                 },
             ])
         );
@@ -206,6 +236,7 @@ export default {
 `
         );
         build(root, consumer, 'ui:build');
+
         return {
             components,
             styles,

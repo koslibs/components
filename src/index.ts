@@ -1,10 +1,26 @@
 export { Button } from './components/Button';
 export type { ButtonProps } from './components/Button';
-export { Chips } from './components/Chips';
-export type { ChipsProps, ChipsItem, ChipsChangePayload } from './components/Chips';
+export { Chips, Chip } from './components/Chips';
+export type {
+    ChipsProps,
+    ChipsSingleProps,
+    ChipsMultipleProps,
+    ChipsMultipleChangePayload,
+    ChipsSingleChangePayload,
+    ChipsSingleChangeEvent,
+    ChipProps,
+    ChipDefaultProps,
+    ChipDateProps,
+} from './components/Chips';
 export { Input } from './components/Input';
 export type { InputProps } from './components/Input';
-export { Datepicker, DatepickerPanel, DatepickerPopover } from './components/Datepicker';
+export {
+    Datepicker,
+    DatepickerPanel,
+    DatepickerPopover,
+    parseDate,
+    parseDateRange,
+} from './components/Datepicker';
 export type {
     DatepickerProps,
     DatepickerPanelProps,

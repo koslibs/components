@@ -1,54 +1,60 @@
-import { useEffect, useRef, useState, type ChangeEvent } from 'react';
+import { useState } from 'react';
 
-import type { ChipsProps } from '../types';
-import { normalizeValue } from '../utils/normalize-value';
+import type { ChipsProps } from '../chips';
+import type { ChipsSelection } from '../chips-context';
 
-export function useChipsState(props: ChipsProps) {
-    const { items, multiselect = false, defaultValue } = props;
+export function useChipsState(props: ChipsProps): ChipsSelection {
+    const { multiselect, onChange } = props;
     const controlled = props.value !== undefined;
-    const groupRef = useRef<HTMLFieldSetElement>(null);
-    const [localValue, setLocalValue] = useState(defaultValue);
-    const value = normalizeValue(items, multiselect, controlled ? props.value : localValue);
-    const selected = new Set(
-        Array.isArray(value) ? value : [value].filter((item) => item !== null)
-    );
 
-    useEffect(() => {
-        const form = groupRef.current?.form;
-        let active = true;
+    const [localValue, setLocalValue] = useState(props.defaultValue);
 
-        const handleReset = (event: Event) => {
-            queueMicrotask(() => {
-                if (active && !event.defaultPrevented && !controlled) setLocalValue(defaultValue);
-            });
+    const rawValue = controlled ? props.value : localValue;
+
+    if (multiselect) {
+        const value =
+            typeof rawValue === 'object' && rawValue !== null ? [...new Set(rawValue)] : [];
+
+        return {
+            multiselect: true,
+            value,
+            select(event, { value: next }) {
+                if (
+                    props.disabled ||
+                    next === null ||
+                    value.includes(next) === event.currentTarget.checked
+                ) {
+                    return;
+                }
+
+                const nextValue = event.currentTarget.checked
+                    ? [...value, next]
+                    : value.filter((item) => item !== next);
+
+                if (!controlled) {
+                    setLocalValue(nextValue);
+                }
+
+                onChange?.(event, { value: nextValue });
+            },
         };
+    }
 
-        form?.addEventListener('reset', handleReset);
+    const value = typeof rawValue === 'string' ? rawValue : null;
 
-        return () => {
-            active = false;
-            form?.removeEventListener('reset', handleReset);
-        };
-    }, [props.form, controlled, defaultValue]);
+    return {
+        multiselect: false,
+        value,
+        select(event, payload) {
+            if (props.disabled || payload.value === value) {
+                return;
+            }
 
-    const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-        const item = items.find((candidate) => candidate.value === event.currentTarget.value);
+            if (!controlled) {
+                setLocalValue(payload.value);
+            }
 
-        if (props.disabled || !item || item.disabled) return;
-
-        if (props.multiselect) {
-            const current = Array.isArray(value) ? value : [];
-            const next = event.currentTarget.checked
-                ? [...current, item.value]
-                : current.filter((candidate) => candidate !== item.value);
-
-            if (!controlled) setLocalValue(next);
-            props.onChange?.(event, { value: next });
-        } else if (value !== item.value) {
-            if (!controlled) setLocalValue(item.value);
-            props.onChange?.(event, { value: item.value });
-        }
+            onChange?.(event, payload);
+        },
     };
-
-    return { groupRef, selected, handleChange };
 }

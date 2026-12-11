@@ -11,6 +11,10 @@
     --chips-selected-background: #fdde9b;
     --chips-selected-hover-background: #f4d38d;
     --chips-selected-active-background: #e9c479;
+    --chips-secondary-selected-background: #e0dbce;
+    --chips-secondary-selected-hover-background: #d5cdbc;
+    --chips-secondary-selected-active-background: #c8beaa;
+    --chips-secondary-disabled-selected-background: #e0dbce80;
     --chips-disabled-background: #cfd1cb;
     --chips-disabled-selected-background: #f7e6c2;
     --chips-disabled-color: #858981;

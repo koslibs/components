@@ -1,18 +1,13 @@
 import { afterEach, beforeEach, expect, rstest, test } from '@koslibs/builder/rstest';
-import { act, createRef, type ReactNode, type SyntheticEvent } from 'react';
+import { act, createRef, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
+
+import { ChipsOptions, defaultOptions as items } from './test-fixtures/chips-options.spec';
 
 import { Chips } from '.';
 
 let container: HTMLDivElement;
 let root: Root;
-
-const items = [
-    { value: 'all', label: 'All' },
-    { value: 'co', label: 'CO' },
-    { value: 'btn', label: 'BTN' },
-    { value: 'unknown', label: 'Unknown (0)', disabled: true },
-];
 
 beforeEach(() => {
     Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
@@ -45,28 +40,39 @@ async function click(value: string) {
 }
 
 test('single selection moves between items and a repeated click preserves its value', async () => {
-    const onChange = rstest.fn();
+    const handleChange = rstest.fn();
 
-    await render(<Chips items={items} defaultValue="co" onChange={onChange} />);
+    await render(
+        <Chips defaultValue="co" onChange={handleChange}>
+            <ChipsOptions />
+        </Chips>
+    );
     expect(input('btn').type).toBe('radio');
 
     await click('btn');
     expect(selected()).toEqual(['btn']);
-    expect(onChange).toHaveBeenLastCalledWith(expect.anything(), { value: 'btn' });
+    expect(handleChange).toHaveBeenLastCalledWith(expect.anything(), {
+        value: 'btn',
+        label: 'BTN',
+    });
 
     await click('btn');
     expect(selected()).toEqual(['btn']);
-    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(handleChange).toHaveBeenCalledTimes(1);
 });
 
 test('multiselect toggles independently and All is an ordinary value', async () => {
-    const onChange = rstest.fn();
+    const handleChange = rstest.fn();
 
-    await render(<Chips items={items} multiselect defaultValue={['co']} onChange={onChange} />);
+    await render(
+        <Chips multiselect defaultValue={['co']} onChange={handleChange}>
+            <ChipsOptions />
+        </Chips>
+    );
     expect(input('btn').type).toBe('checkbox');
 
     await click('all');
-    expect(onChange).toHaveBeenLastCalledWith(expect.anything(), { value: ['co', 'all'] });
+    expect(handleChange).toHaveBeenLastCalledWith(expect.anything(), { value: ['co', 'all'] });
 
     await click('btn');
     await click('co');
@@ -75,85 +81,110 @@ test('multiselect toggles independently and All is an ordinary value', async () 
     await click('all');
     await click('btn');
     expect(selected()).toEqual([]);
-    expect(onChange).toHaveBeenLastCalledWith(expect.anything(), { value: [] });
+    expect(handleChange).toHaveBeenLastCalledWith(expect.anything(), { value: [] });
 });
 
 test('controlled single and multiselect wait for caller updates, including empty values', async () => {
-    const onChange = rstest.fn();
+    const handleChange = rstest.fn();
 
-    await render(<Chips items={items} value={null} onChange={onChange} />);
+    await render(
+        <Chips value={null} onChange={handleChange}>
+            <ChipsOptions />
+        </Chips>
+    );
     await click('co');
     expect(selected()).toEqual([]);
-    expect(onChange).toHaveBeenLastCalledWith(expect.anything(), { value: 'co' });
+    expect(handleChange).toHaveBeenLastCalledWith(expect.anything(), { value: 'co', label: 'CO' });
 
-    await render(<Chips items={items} value="btn" onChange={onChange} />);
+    await render(
+        <Chips value="btn" onChange={handleChange}>
+            <ChipsOptions />
+        </Chips>
+    );
     expect(selected()).toEqual(['btn']);
 
-    await render(<Chips items={items} multiselect value={[]} onChange={onChange} />);
+    await render(
+        <Chips multiselect value={[]} onChange={handleChange}>
+            <ChipsOptions />
+        </Chips>
+    );
     await click('co');
     expect(selected()).toEqual([]);
 
-    await render(<Chips items={items} multiselect value={['co']} onChange={onChange} />);
+    await render(
+        <Chips multiselect value={['co']} onChange={handleChange}>
+            <ChipsOptions />
+        </Chips>
+    );
     expect(selected()).toEqual(['co']);
-    expect(onChange).toHaveBeenCalledTimes(2);
+    expect(handleChange).toHaveBeenCalledTimes(2);
 });
 
 test('disabled items retain selection and disabled groups cannot change', async () => {
-    const onChange = rstest.fn();
+    const handleChange = rstest.fn();
 
     await render(
-        <Chips items={items} multiselect defaultValue={['unknown']} onChange={onChange} />
+        <Chips multiselect defaultValue={['unknown']} onChange={handleChange}>
+            <ChipsOptions />
+        </Chips>
     );
     expect(input('unknown').disabled).toBe(true);
     await click('unknown');
-    expect(onChange).not.toHaveBeenCalled();
+    expect(handleChange).not.toHaveBeenCalled();
 
     await click('btn');
-    expect(onChange).toHaveBeenLastCalledWith(expect.anything(), { value: ['unknown', 'btn'] });
+    expect(handleChange).toHaveBeenLastCalledWith(expect.anything(), { value: ['unknown', 'btn'] });
 
-    await render(<Chips items={items} multiselect disabled onChange={onChange} />);
+    await render(
+        <Chips multiselect disabled onChange={handleChange}>
+            <ChipsOptions />
+        </Chips>
+    );
     expect(input('co').disabled).toBe(true);
     await click('co');
-    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(handleChange).toHaveBeenCalledTimes(1);
     expect(selected()).toEqual(['btn', 'unknown']);
 });
 
-test('normalization excludes unknown and duplicate values without discarding disabled ones', async () => {
-    const onChange = rstest.fn();
+test('multiselect removes duplicates while preserving values of unrendered and disabled chips', async () => {
+    const handleChange = rstest.fn();
 
     await render(
         <Chips
-            items={items}
             multiselect
             defaultValue={['missing', 'co', 'co', 'unknown']}
-            onChange={onChange}
-        />
+            onChange={handleChange}
+        >
+            <ChipsOptions />
+        </Chips>
     );
     expect(selected()).toEqual(['co', 'unknown']);
 
     await click('btn');
-    expect(onChange).toHaveBeenLastCalledWith(expect.anything(), {
-        value: ['co', 'unknown', 'btn'],
+    expect(handleChange).toHaveBeenLastCalledWith(expect.anything(), {
+        value: ['missing', 'co', 'unknown', 'btn'],
     });
 
     await render(
-        <Chips
-            items={items.filter((item) => item.value !== 'co')}
-            multiselect
-            onChange={onChange}
-        />
+        <Chips multiselect onChange={handleChange}>
+            <ChipsOptions options={items.filter((item) => item.value !== 'co')} />
+        </Chips>
     );
     await click('all');
-    expect(onChange).toHaveBeenLastCalledWith(expect.anything(), {
-        value: ['unknown', 'btn', 'all'],
+    expect(handleChange).toHaveBeenLastCalledWith(expect.anything(), {
+        value: ['missing', 'co', 'unknown', 'btn', 'all'],
     });
 });
 
 test('separate single groups do not interfere with each other', async () => {
     await render(
         <>
-            <Chips items={items} defaultValue="co" />
-            <Chips items={items} defaultValue="btn" />
+            <Chips defaultValue="co">
+                <ChipsOptions />
+            </Chips>
+            <Chips defaultValue="btn">
+                <ChipsOptions />
+            </Chips>
         </>
     );
     const groups = container.querySelectorAll('fieldset');
@@ -164,12 +195,14 @@ test('separate single groups do not interfere with each other', async () => {
     expect(input('all', groups[1]).checked).toBe(true);
 });
 
-test('uncontrolled reset restores selection without submitting internal input names', async () => {
-    const onChange = rstest.fn();
+test('form reset leaves the uncontrolled selection intact without submitting internal inputs', async () => {
+    const handleChange = rstest.fn();
 
     await render(
         <form>
-            <Chips items={items} multiselect defaultValue={['co']} onChange={onChange} />
+            <Chips multiselect defaultValue={['co']} onChange={handleChange}>
+                <ChipsOptions />
+            </Chips>
         </form>
     );
     await click('btn');
@@ -177,42 +210,17 @@ test('uncontrolled reset restores selection without submitting internal input na
 
     expect([...new FormData(form)]).toEqual([]);
     await act(async () => form.reset());
-    expect(selected()).toEqual(['co']);
-    expect(onChange).toHaveBeenCalledTimes(1);
-});
-
-test('prevented reset retains the uncontrolled selection', async () => {
-    const handleReset = (event: SyntheticEvent<HTMLFormElement>) => event.preventDefault();
-
-    await render(
-        <form onReset={handleReset}>
-            <Chips items={items} defaultValue="co" />
-        </form>
-    );
-    await click('btn');
-    await act(async () => container.querySelector('form')!.reset());
-    expect(selected()).toEqual(['btn']);
-});
-
-test('controlled form reset preserves the supplied value and external form is supported', async () => {
-    await render(
-        <>
-            <form id="filters" />
-            <Chips items={items} form="filters" value="btn" />
-        </>
-    );
-    const form = container.querySelector('form')!;
-
-    expect([...new FormData(form)]).toEqual([]);
-    await act(async () => form.reset());
-    expect(selected()).toEqual(['btn']);
+    expect(selected()).toEqual(['co', 'btn']);
+    expect(handleChange).toHaveBeenCalledTimes(1);
 });
 
 test('forwards the group ref and native attributes without extra data or aria metadata', async () => {
     const ref = createRef<HTMLFieldSetElement>();
 
     await render(
-        <Chips ref={ref} items={items} id="positions" title="Positions" dataTestId="chips" />
+        <Chips ref={ref} id="positions" title="Positions" dataTestId="chips">
+            <ChipsOptions />
+        </Chips>
     );
     expect(ref.current).toBe(container.firstElementChild);
     expect(ref.current?.id).toBe('positions');

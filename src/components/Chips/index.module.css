@@ -53,43 +53,65 @@
         color 0.1s ease-in-out;
 }
 
-.input:checked + .chip {
+.secondary {
+    --chips-selected-background: var(--chips-secondary-selected-background);
+    --chips-selected-hover-background: var(--chips-secondary-selected-hover-background);
+    --chips-selected-active-background: var(--chips-secondary-selected-active-background);
+    --chips-disabled-selected-background: var(--chips-secondary-disabled-selected-background);
+}
+
+.date {
+    border: 0;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.input:checked + .chip,
+.date.selected {
     background: var(--chips-selected-background);
 }
 
 @media (hover: hover) {
-    .input:not(:disabled):hover + .chip {
+    .input:not(:disabled):hover + .chip,
+    .date:not(:disabled):hover {
         background: var(--chips-hover-background);
     }
 
-    .input:not(:disabled):checked:hover + .chip {
+    .input:not(:disabled):checked:hover + .chip,
+    .date.selected:not(:disabled):hover {
         background: var(--chips-selected-hover-background);
     }
 }
 
-.input:not(:disabled):active + .chip {
+.input:not(:disabled):active + .chip,
+.date:not(:disabled):active {
     background: var(--chips-active-background);
 }
 
-.input:not(:disabled):checked:active + .chip {
+.input:not(:disabled):checked:active + .chip,
+.date.selected:not(:disabled):active {
     background: var(--chips-selected-active-background);
 }
 
-.input:focus-visible + .chip {
+.input:focus-visible + .chip,
+.date:focus-visible {
     outline: 2px solid var(--chips-focus-color);
     outline-offset: 2px;
 }
 
-.input:disabled {
+.input:disabled,
+.date:disabled {
     cursor: not-allowed;
 }
 
-.input:disabled + .chip {
+.input:disabled + .chip,
+.date:disabled {
     background: var(--chips-disabled-background);
     color: var(--chips-disabled-color);
 }
 
-.input:disabled:checked + .chip {
+.input:disabled:checked + .chip,
+.date.selected:disabled {
     background: var(--chips-disabled-selected-background);
 }
 

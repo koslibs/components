@@ -2,26 +2,56 @@
 export const importCases = [
     {
         component: 'Chips',
-        render: '<Chips items={[{ value: "co", label: "IMPORT_TEST_CHIPS" }, { value: "btn", label: "BTN" }]} multiselect defaultValue={["co"]} />',
+        imports: ['Chips', 'Chip'],
+        render: '<Chips defaultValue="2026-12-08/2026-12-21"><Chip value="week">IMPORT_TEST_CHIPS</Chip><Chip type="date-range">Custom range</Chip></Chips>',
         includes: {
-            js: [/IMPORT_TEST_CHIPS/, /TypographyText/],
+            js: [/IMPORT_TEST_CHIPS/, /TypographyText/, /Choose dates/],
             css: [
                 /--chips-selected-background/,
                 /--chips-disabled-selected-background/,
                 /flex-wrap:\s*wrap/,
                 /@font-face/,
+                /--datepicker-panel-width/,
+                /--popover-/,
             ],
             assets: [/inter-latin-wght-normal[^/\\]*\.woff2$/m],
         },
         excludes: {
-            js: [/displayName\s*=\s*["'](?:Button|Spinner|Input|Select|Datepicker|Popover)["']/],
-            css: [/--button-/, /--input-/, /--select-/, /--datepicker-/, /--popover-/],
+            js: [/displayName\s*=\s*["'](?:Select|Modal|Sidepanel)["']/],
+            css: [/--select-/, /--modal-/, /--sidepanel-/],
         },
     },
     {
+        component: 'Chips',
+        name: 'RootComposedChips',
+        rootImport: true,
+        imports: ['Chips', 'Chip'],
+        render: '<Chips><Chip value="all">IMPORT_TEST_ROOT_CHIPS</Chip><Chip type="date-single">Date</Chip></Chips>',
+        includes: {
+            js: [/IMPORT_TEST_ROOT_CHIPS/, /Choose date/],
+            css: [/--chips-/, /--datepicker-/],
+        },
+        excludes: { css: [/--select-/, /--modal-/, /--sidepanel-/] },
+    },
+    {
         component: 'Datepicker',
-        imports: ['Datepicker', 'DatepickerPanel', 'DatepickerPopover'],
-        render: '<><Datepicker label="IMPORT_TEST_DATEPICKER" defaultValue="2026-10-25" /><DatepickerPanel mode="range" defaultValue={{ from: "2026-12-28", to: "2027-01-04" }} /><DatepickerPopover open={false} anchorElement={null} /></>',
+        name: 'RootDateParsers',
+        rootImport: true,
+        imports: ['parseDate', 'parseDateRange'],
+        render: '<span>{parseDate("2026-12-08")?.getDate()}{parseDateRange("2026-12-08/2026-12-21")?.to.getDate()}</span>',
+        includes: { js: [/setFullYear/, /setHours/] },
+        excludes: { css: [/--datepicker-/, /--chips-/, /--input-/, /@font-face/] },
+    },
+    {
+        component: 'Datepicker',
+        imports: [
+            'Datepicker',
+            'DatepickerPanel',
+            'DatepickerPopover',
+            'parseDate',
+            'parseDateRange',
+        ],
+        render: '<><Datepicker label="IMPORT_TEST_DATEPICKER" defaultValue="2026-10-25" /><DatepickerPanel mode="range" defaultValue={{ from: "2026-12-28", to: "2027-01-04" }} /><DatepickerPopover open={false} anchorElement={null} /><span>{parseDate("2026-12-08")?.getDate()}{parseDateRange("2026-12-08/2026-12-21")?.to.getDate()}</span></>',
         includes: {
             js: [
                 /IMPORT_TEST_DATEPICKER/,
