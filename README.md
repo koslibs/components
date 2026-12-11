@@ -1,5 +1,13 @@
 Демо: <https://koslibs.github.io/components/>
 
+## Установка
+
+Приложение и компоненты используют общую версию `@koslibs/icons` из диапазона `^1.6.0`.
+
+```sh
+npm install @koslibs/components "@koslibs/icons@^1.6.0"
+```
+
 ## Основной шрифт
 
 Библиотека задаёт `--font-primary: 'Inter', sans-serif` в общей теме. Компоненты,

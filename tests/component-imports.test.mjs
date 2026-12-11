@@ -33,26 +33,31 @@ test('public component imports', async (context) => {
     );
 
     for (const scenario of importCases) {
-        await context.test(scenario.component, async () => {
-            const bundle = await readBundle(fixture.output(scenario.component));
+        const name = scenario.name ?? scenario.component;
+
+        await context.test(name, async () => {
+            const bundle = await readBundle(fixture.output(name));
+
             for (const kind of ['js', 'css', 'assets']) {
                 assert.doesNotMatch(
                     bundle[kind],
                     unusedMarker,
-                    `${scenario.component}: unrelated component ${kind} must be absent`
+                    `${name}: unrelated component ${kind} must be absent`
                 );
+
                 for (const pattern of scenario.includes?.[kind] ?? []) {
                     assert.match(
                         bundle[kind],
                         pattern,
-                        `${scenario.component}: expected ${kind} matching ${pattern}`
+                        `${name}: expected ${kind} matching ${pattern}`
                     );
                 }
+
                 for (const pattern of scenario.excludes?.[kind] ?? []) {
                     assert.doesNotMatch(
                         bundle[kind],
                         pattern,
-                        `${scenario.component}: unexpected ${kind} matching ${pattern}`
+                        `${name}: unexpected ${kind} matching ${pattern}`
                     );
                 }
             }
