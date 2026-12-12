@@ -1,0 +1,93 @@
+@import '../../styles/variables.css';
+@import './vars.css';
+
+.component {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    width: var(--switch-width);
+    height: var(--switch-height);
+    vertical-align: middle;
+}
+
+.input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.track {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--border-radius-pill);
+    background: var(--switch-track-background);
+    transition: background-color 200ms ease-out;
+    pointer-events: none;
+}
+
+.track::before {
+    position: absolute;
+    top: var(--switch-inset);
+    left: var(--switch-inset);
+    width: var(--switch-thumb-size);
+    height: var(--switch-thumb-size);
+    border-radius: var(--border-radius-circle);
+    background: var(--switch-thumb-background);
+    transition:
+        transform 200ms ease-out,
+        background-color 200ms ease-out;
+    content: '';
+}
+
+.input:checked + .track {
+    background: var(--switch-track-checked-background);
+}
+
+.input:checked + .track::before {
+    background: var(--switch-thumb-checked-background);
+    transform: translateX(
+        calc(var(--switch-width) - var(--switch-thumb-size) - 2 * var(--switch-inset))
+    );
+}
+
+@media (hover: hover) {
+    .input:not(:disabled):hover + .track {
+        background: var(--switch-track-hover-background);
+    }
+
+    .input:checked:not(:disabled):hover + .track {
+        background: var(--switch-track-checked-hover-background);
+    }
+}
+
+.input:focus-visible + .track {
+    outline: 2px solid var(--switch-focus-color);
+    outline-offset: 2px;
+}
+
+.input:disabled {
+    cursor: not-allowed;
+}
+
+.input:disabled:not(:checked) + .track {
+    background: var(--switch-track-disabled-background);
+}
+
+.input:disabled:checked + .track {
+    opacity: 0.5;
+}
+
+.input:disabled + .track::before {
+    background: var(--switch-thumb-disabled-background);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .track,
+    .track::before {
+        transition: none;
+    }
+}

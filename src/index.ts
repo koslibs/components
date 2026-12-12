@@ -39,6 +39,7 @@ export type {
 } from './components/Select';
 export { Textarea } from './components/Textarea';
 export type { TextareaProps } from './components/Textarea';
+export { Switch, type SwitchProps } from './components/Switch';
 export { Tab, Tabs } from './components/Tabs';
 export type { TabProps, TabsProps } from './components/Tabs';
 export { Spinner } from './components/Spinner';

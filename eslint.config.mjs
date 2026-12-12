@@ -4,6 +4,7 @@ import strictReact from '@koslibs/configs/eslint/react-strict';
 
 const strictFiles = [
     'src/components/Chips/**/*.{ts,tsx}',
+    'src/components/Switch/**/*.{ts,tsx}',
     'src/components/Datepicker/utils/parse-date*.{ts,tsx}',
     'src/components/Datepicker/docs/datepicker.docs.tsx',
     'src/components/Datepicker/docs/datepicker-documentation.tsx',
