@@ -150,6 +150,13 @@ export const importCases = [
         },
     },
     {
+        component: 'Switch',
+        rootImport: true,
+        render: '<Switch defaultChecked aria-label="IMPORT_TEST_SWITCH" />',
+        includes: { js: [/IMPORT_TEST_SWITCH/], css: [/--switch-width/, /--switch-thumb-size/] },
+        excludes: { css: [/--chips-/, /--button-/, /@font-face/] },
+    },
+    {
         component: 'Tabs',
         imports: ['Tabs', 'Tab'],
         render: '<Tabs><Tab id="overview" title="IMPORT_TEST_TABS" count={0} /></Tabs>',

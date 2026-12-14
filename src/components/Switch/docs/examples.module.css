@@ -1,0 +1,23 @@
+.setting {
+    display: grid;
+    gap: var(--size-16);
+    width: 428px;
+    max-width: 100%;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--size-12);
+    cursor: pointer;
+}
+
+.label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.disabled {
+    cursor: not-allowed;
+}

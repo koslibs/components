@@ -1,0 +1,15 @@
+:root {
+    --switch-width: var(--size-40);
+    --switch-height: var(--size-24);
+    --switch-thumb-size: var(--size-16);
+    --switch-inset: var(--size-4);
+    --switch-track-background: #736554;
+    --switch-track-hover-background: #4a463f;
+    --switch-track-checked-background: #fdde9b;
+    --switch-track-checked-hover-background: #f4d38d;
+    --switch-track-disabled-background: #cfd1cb;
+    --switch-thumb-background: #f5f3ec;
+    --switch-thumb-checked-background: #1c1a18;
+    --switch-thumb-disabled-background: #858981;
+    --switch-focus-color: #ff6b0a;
+}
