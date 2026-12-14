@@ -1,5 +1,11 @@
 # @koslibs/components
 
+## 2.1.0
+
+### Minor Changes
+
+- [#24](https://github.com/koslibs/components/pull/24) [`b3174cb`](https://github.com/koslibs/components/commit/b3174cbbe6ee6bef6d5f8eda5491407f7e6096dd) Thanks [@holypower777](https://github.com/holypower777)! - Добавлен Switch по макету Figma. Поддерживаются управляемое и начальное значение, переключение через label и клавиатуру, состояния Hover и Disabled. Добавлены документация и примеры Storybook.
+
 ## 2.0.0
 
 ### Major Changes
