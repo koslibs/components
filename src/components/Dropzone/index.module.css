@@ -1,0 +1,130 @@
+.component {
+    --dropzone-border: var(--border-color-subtle);
+    --dropzone-title: var(--typography-color-primary);
+    --dropzone-hint: var(--typography-color-secondary);
+    --dropzone-icon: var(--typography-color-secondary);
+
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--size-12);
+    width: 100%;
+    min-width: 0;
+    min-height: 200px;
+    padding: var(--size-24);
+    border-radius: var(--border-radius-8);
+    background-color: var(--color-neutral-0);
+    text-align: center;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.frame {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    color: var(--dropzone-border);
+
+    & rect {
+        width: calc(100% - 1px);
+        height: calc(100% - 1px);
+    }
+}
+
+.icon {
+    color: var(--dropzone-icon);
+    flex: none;
+}
+
+.component .title {
+    color: var(--dropzone-title);
+}
+
+.component .hint {
+    color: var(--dropzone-hint);
+}
+
+.component .button {
+    max-width: 100%;
+}
+
+@media (hover: hover) {
+    .default:hover,
+    .hover {
+        --dropzone-border: var(--border-color-strong);
+
+        background-color: var(--color-neutral-200);
+    }
+}
+
+.default:focus-within,
+.focus {
+    --dropzone-icon: var(--color-orange-700);
+
+    background-color: var(--color-neutral-0);
+    box-shadow: inset 0 0 0 2px var(--border-color-focus);
+
+    & .frame {
+        opacity: 0;
+    }
+}
+
+.drag-active {
+    --dropzone-title: var(--koslibs-on-gold);
+    --dropzone-hint: var(--koslibs-on-gold-muted);
+    --dropzone-icon: var(--color-orange-700);
+    --dropzone-border: var(--action-color-primary);
+
+    background-color: var(--color-gold-200);
+}
+
+.drag-reject,
+.error {
+    --dropzone-border: var(--border-color-negative);
+    --dropzone-icon: var(--status-color-negative-foreground);
+    --dropzone-hint: var(--status-color-negative-foreground);
+
+    & .button:focus-visible {
+        outline: 2px solid var(--border-color-focus);
+        outline-offset: var(--size-2);
+    }
+}
+
+.disabled {
+    --dropzone-border: var(--border-color-strong);
+    --dropzone-title: var(--typography-color-disabled);
+    --dropzone-hint: var(--typography-color-disabled);
+    --dropzone-icon: var(--typography-color-disabled);
+
+    background-color: var(--action-color-disabled);
+    cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .component {
+        transition:
+            background-color 0.1s ease-in-out,
+            box-shadow 0.1s ease-in-out;
+    }
+
+    .frame {
+        transition:
+            color 0.1s ease-in-out,
+            opacity 0.1s ease-in-out;
+    }
+
+    .icon,
+    .title,
+    .hint {
+        transition: color 0.1s ease-in-out;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .component .button {
+        transition: none;
+    }
+}

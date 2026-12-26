@@ -1,0 +1,30 @@
+.playground,
+.example {
+    display: grid;
+    gap: var(--size-12);
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.playground {
+    max-width: 490px;
+}
+
+.examples {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+    gap: var(--size-20) var(--size-24);
+    max-width: 1004px;
+}
+
+.caption {
+    display: flex;
+    gap: var(--size-12);
+    align-items: baseline;
+    flex-wrap: wrap;
+}
+
+.narrow {
+    width: 320px;
+    max-width: 100%;
+}

@@ -330,6 +330,29 @@ export const importCases = [
         },
     },
     {
+        component: 'Dropzone',
+        render: '<Dropzone title="IMPORT_TEST_DROPZONE" accept=".txt" multiple={false} />',
+        includes: {
+            js: [/IMPORT_TEST_DROPZONE/, /TypographyText/, /onFiles/, /getDragError/],
+            css: [
+                /var\(--color-gold-200\)/,
+                /var\(--border-color-subtle\)/,
+                /var\(--status-color-negative-foreground\)/,
+                /var\(--koslibs-on-gold-muted\)/,
+                /var\(--action-color-primary\)/,
+                /@font-face/,
+            ],
+        },
+        excludes: {
+            js: [
+                /file-too-large/,
+                /too-many-files/,
+                /displayName\s*=\s*["'](?:Select|Modal|Sidepanel)["']/,
+            ],
+            css: [/--select-/, /--modal-/, /--sidepanel-/],
+        },
+    },
+    {
         component: 'IconButton',
         render: '<IconButton Icon={() => null} view="status" tone="positive" title="IMPORT_TEST_ICON_BUTTON" />',
         includes: {
