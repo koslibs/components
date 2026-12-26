@@ -1,5 +1,11 @@
 # @koslibs/components
 
+## 3.3.0
+
+### Minor Changes
+
+- [`94459d7`](https://github.com/koslibs/components/commit/94459d79e4f26b668568065335027e04bcf272d5) Thanks [@holypower777](https://github.com/holypower777)! - Добавлен `Plate` для контекстных сообщений в Light и Dark. Поддерживаются пять видов оформления, значок, действия, сворачивание и закрытие. В узком контейнере кнопки автоматически переносятся под текст.
+
 ## 3.2.0
 
 ### Minor Changes
