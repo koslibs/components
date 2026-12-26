@@ -1,0 +1,136 @@
+.component {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    width: var(--icon-button-size);
+    height: var(--icon-button-size);
+    padding: 0;
+    margin: 0;
+    border: none;
+    cursor: pointer;
+    transition:
+        background-color 0.1s ease-in-out,
+        color 0.1s ease-in-out,
+        box-shadow 0.1s ease-in-out;
+
+    &:disabled {
+        cursor: not-allowed;
+    }
+
+    & > .loader {
+        padding: 0;
+    }
+}
+
+.rectangular {
+    border-radius: var(--border-radius-8);
+}
+
+.rounded {
+    border-radius: var(--border-radius-circle);
+}
+
+.size-24 {
+    --icon-button-size: var(--size-24);
+}
+
+.size-28 {
+    --icon-button-size: var(--size-28);
+}
+
+.size-32 {
+    --icon-button-size: var(--size-32);
+}
+
+.size-40 {
+    --icon-button-size: var(--size-40);
+}
+
+.size-48 {
+    --icon-button-size: var(--size-48);
+}
+
+.size-56 {
+    --icon-button-size: var(--size-56);
+}
+
+.size-64 {
+    --icon-button-size: var(--size-64);
+}
+
+.size-72 {
+    --icon-button-size: var(--size-72);
+}
+
+.positive {
+    --icon-button-background: var(--status-color-positive-background);
+    --icon-button-foreground: var(--status-color-positive-foreground);
+}
+
+.attention {
+    --icon-button-background: var(--status-color-attention-background);
+    --icon-button-foreground: var(--status-color-attention-foreground);
+}
+
+.negative {
+    --icon-button-background: var(--status-color-negative-background);
+    --icon-button-foreground: var(--status-color-negative-foreground);
+}
+
+.info {
+    --icon-button-background: var(--status-color-info-background);
+    --icon-button-foreground: var(--status-color-info-foreground);
+}
+
+.neutral {
+    --icon-button-background: var(--status-color-neutral-background);
+    --icon-button-foreground: var(--status-color-neutral-foreground);
+}
+
+.purple {
+    --icon-button-background: var(--status-color-purple-background);
+    --icon-button-foreground: var(--status-color-purple-foreground);
+}
+
+.teal {
+    --icon-button-background: var(--status-color-teal-background);
+    --icon-button-foreground: var(--status-color-teal-foreground);
+}
+
+.sand {
+    --icon-button-background: var(--status-color-sand-background);
+    --icon-button-foreground: var(--status-color-sand-foreground);
+}
+
+.component.status {
+    background-color: var(--icon-button-background);
+    color: var(--icon-button-foreground);
+}
+
+.status.selected {
+    background-color: var(--action-color-selected);
+    color: var(--icon-button-selected-foreground);
+}
+
+@media (hover: hover) {
+    .status:not(:disabled):hover {
+        background-color: color-mix(in srgb, var(--icon-button-background) 94%, currentColor);
+    }
+
+    .status.selected:not(:disabled):hover {
+        background-color: var(--action-color-selected-hover);
+        color: var(--icon-button-selected-foreground-hover);
+    }
+}
+
+.status:not(:disabled):active {
+    background-color: color-mix(in srgb, var(--icon-button-background) 88%, currentColor);
+}
+
+.status.selected:not(:disabled):active {
+    background-color: var(--action-color-selected-active);
+    color: var(--icon-button-selected-foreground-active);
+}

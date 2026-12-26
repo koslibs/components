@@ -330,6 +330,24 @@ export const importCases = [
         },
     },
     {
+        component: 'IconButton',
+        render: '<IconButton Icon={() => null} view="status" tone="positive" title="IMPORT_TEST_ICON_BUTTON" />',
+        includes: {
+            js: [/IMPORT_TEST_ICON_BUTTON/, /conic-gradient/],
+            css: [
+                /var\(--status-color-positive-foreground\)/,
+                /var\(--action-color-primary-hover\)/,
+                /var\(--typography-color-attention-inverse-active\)/,
+                /--spinner-animation-duration/,
+                /color-mix\(/,
+            ],
+        },
+        excludes: {
+            js: [/TypographyText/],
+            css: [/@font-face/],
+        },
+    },
+    {
         component: 'Button',
         render: '<Button loading>IMPORT_TEST_BUTTON</Button>',
         includes: {

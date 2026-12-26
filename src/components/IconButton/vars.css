@@ -1,0 +1,12 @@
+:root,
+.koslibs-light {
+    --icon-button-selected-foreground: var(--status-color-attention-foreground);
+    --icon-button-selected-foreground-hover: var(--status-color-attention-foreground);
+    --icon-button-selected-foreground-active: var(--status-color-attention-foreground);
+}
+
+.koslibs-dark {
+    --icon-button-selected-foreground: var(--typography-color-attention-inverse);
+    --icon-button-selected-foreground-hover: var(--typography-color-attention-inverse-hover);
+    --icon-button-selected-foreground-active: var(--typography-color-attention-inverse-active);
+}

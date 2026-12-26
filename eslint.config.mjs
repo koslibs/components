@@ -4,6 +4,7 @@ import strictReact from '@koslibs/configs/eslint/react-strict';
 
 const strictFiles = [
     'src/components/Button/button.tsx',
+    'src/components/IconButton/**/*.{ts,tsx}',
     'src/components/Modal/modal.tsx',
     'src/components/Popover/popover.tsx',
     'src/components/Sidepanel/sidepanel.tsx',

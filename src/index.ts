@@ -1,5 +1,6 @@
 export { Button } from './components/Button';
 export type { ButtonProps } from './components/Button';
+export { IconButton, type IconButtonProps } from './components/IconButton';
 export { Chips, Chip } from './components/Chips';
 export type {
     ChipsProps,
