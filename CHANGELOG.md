@@ -1,5 +1,23 @@
 # @koslibs/components
 
+## 3.0.0
+
+### Major Changes
+
+- [`dbb55cd`](https://github.com/koslibs/components/commit/dbb55cdb3df9b138d495d7a1141bad56c7032a2c) Thanks [@holypower777](https://github.com/holypower777)! - Компоненты используют общие токены Light и Dark. Удалены прежние локальные переменные цветов. Примеры замены есть в README и историях компонентов. В Storybook добавлены переключатель темы и таблицы значений Light и Dark.
+
+    У Status доступны пять смысловых ролей цвета. Skeleton поддерживает inverse. При блокировке всех вкладок Tabs сохраняет индикатор выбора.
+
+    Для разработки и Storybook обновлены `@koslibs/icons` до 1.10.0 и зависимости инструментов сборки и проверок. Диапазон совместимых версий иконок для приложений остался `^1.6.0`.
+
+- [`dbb55cd`](https://github.com/koslibs/components/commit/dbb55cdb3df9b138d495d7a1141bad56c7032a2c) Thanks [@holypower777](https://github.com/holypower777)! - TypographyText и TypographyTitle используют восемь ролей цвета в Light и Dark. Добавлены флаги inverse и interactive. Вместо `color="inverse"` используйте `color="primary" inverse`.
+
+    Замените CSS-переменные `--typography-{role}-color` на `--typography-color-{role}` для primary, secondary, positive и negative. Вместо `--typography-inverse-color` используйте `--typography-color-primary-inverse`.
+
+### Minor Changes
+
+- [`dbb55cd`](https://github.com/koslibs/components/commit/dbb55cdb3df9b138d495d7a1141bad56c7032a2c) Thanks [@holypower777](https://github.com/holypower777)! - Добавлены общие цвета Light и Dark, импорт `@koslibs/components/colors.css` и типизированные `ColorToken`, `colorVar`, `getColor` из `@koslibs/components/tokens`. Переменные также доступны через `variables.css` и `theme.css`.
+
 ## 2.1.0
 
 ### Minor Changes
