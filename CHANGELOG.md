@@ -1,5 +1,11 @@
 # @koslibs/components
 
+## 3.1.0
+
+### Minor Changes
+
+- [`b8ace1d`](https://github.com/koslibs/components/commit/b8ace1dc9f7ecc1a224e43e52bd364b785d29dca) Thanks [@holypower777](https://github.com/holypower777)! - Добавлен `IconButton` для Light и Dark. Кнопка принимает SVG-компонент через `Icon` и поддерживает восемь размеров, две формы, шесть базовых вариантов и восемь пар цветов Status. Для `tone="attention"` доступно выделение через `selected`.
+
 ## 3.0.0
 
 ### Major Changes
