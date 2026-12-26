@@ -157,7 +157,7 @@ export function ImportTestUnusedComponent() {
         await write(
             consumer,
             'resolve-subpaths.mjs',
-            `console.log(JSON.stringify(${JSON.stringify(componentNames)}.map((name) => ({ name, module: import.meta.resolve(${JSON.stringify(metadata.name)} + '/' + name) }))));`
+            `console.log(JSON.stringify(${JSON.stringify([...componentNames, 'tokens'])}.map((name) => ({ name, module: import.meta.resolve(${JSON.stringify(metadata.name)} + '/' + name) }))));`
         );
         const resolved = JSON.parse(
             execFileSync(process.execPath, [join(consumer, 'resolve-subpaths.mjs')], {

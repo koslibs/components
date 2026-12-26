@@ -1,174 +1,96 @@
-@import './vars.css';
-
-.primary,
-.secondary,
-.accent,
-.transparent,
-.text {
+.component {
+    background-color: var(--color-neutral-transparent);
+    color: var(--typography-color-primary);
     box-shadow: none;
+
+    & > .loader {
+        color: inherit;
+    }
+
+    &:not(:disabled) .hint {
+        opacity: 0.384;
+    }
 }
 
 .primary {
-    color: var(--button-inverse-color);
-    background-color: var(--button-primary-background-color);
+    color: var(--koslibs-on-primary);
+    background-color: var(--action-color-primary);
 
-    @media (hover: hover) {
-        &:hover {
-            background-color: var(--button-primary-hover-background-color);
-        }
-    }
-
-    &:active {
-        background-color: var(--button-primary-active-background-color);
-    }
-
-    & > .loader {
-        color: var(--button-inverse-color);
-    }
-
-    &:not([disabled]) .hint {
-        color: var(--button-inverse-hint-color);
+    &:not(:disabled) .hint {
+        opacity: 0.447;
     }
 }
 
 .secondary {
-    color: var(--button-default-color);
-    background-color: var(--button-secondary-background-color);
-
-    @media (hover: hover) {
-        &:hover {
-            background-color: var(--button-secondary-hover-background-color);
-        }
-    }
-
-    &:active {
-        background-color: var(--button-secondary-active-background-color);
-    }
-
-    & > .loader {
-        color: var(--button-default-color);
-    }
-
-    &:not([disabled]) .hint {
-        color: var(--button-hint-color);
-    }
+    background-color: var(--action-color-secondary);
 }
 
 .accent {
-    color: var(--button-inverse-color);
-    background-color: var(--button-accent-background-color);
-
-    @media (hover: hover) {
-        &:hover {
-            background-color: var(--button-accent-hover-background-color);
-        }
-    }
-
-    &:active {
-        background-color: var(--button-accent-active-background-color);
-    }
-
-    & > .loader {
-        color: var(--button-inverse-color);
-    }
-
-    &:not([disabled]) .hint {
-        color: var(--button-inverse-hint-color);
-    }
+    color: var(--koslibs-on-gold);
+    background-color: var(--action-color-accent);
 }
 
 .outlined {
-    color: var(--button-default-color);
-    background: none;
-    box-shadow: inset 0 0 0 1px var(--button-primary-background-color);
+    box-shadow: inset 0 0 0 1px var(--button-outline);
+}
 
-    @media (hover: hover) {
-        &:hover {
-            background-color: var(--button-subtle-hover-background-color);
-            box-shadow: inset 0 0 0 1px var(--button-primary-hover-background-color);
-        }
+@media (hover: hover) {
+    .primary:not(:disabled):hover {
+        background-color: var(--action-color-primary-hover);
     }
 
-    &:active {
-        background-color: var(--button-subtle-active-background-color);
-        box-shadow: inset 0 0 0 1px var(--button-primary-active-background-color);
+    .secondary:not(:disabled):hover {
+        background-color: var(--action-color-secondary-hover);
     }
 
-    & > .loader {
-        color: var(--button-default-color);
+    .accent:not(:disabled):hover {
+        background-color: var(--action-color-accent-hover);
     }
 
-    &:not([disabled]) .hint {
-        color: var(--button-hint-color);
+    .outlined:not(:disabled):hover {
+        background-color: var(--action-color-outlined-hover);
+        box-shadow: inset 0 0 0 1px var(--button-outline-hover);
+    }
+
+    .transparent:not(:disabled):hover {
+        background-color: var(--action-color-transparent-hover);
+    }
+
+    .text:not(:disabled):hover {
+        color: var(--typography-color-primary-hover);
     }
 }
 
-.transparent {
-    color: var(--button-default-color);
-    background-color: var(--button-transparent-background-color);
-
-    @media (hover: hover) {
-        &:hover {
-            background-color: var(--button-subtle-hover-background-color);
-        }
-    }
-
-    &:active {
-        background-color: var(--button-subtle-active-background-color);
-    }
-
-    & > .loader {
-        color: var(--button-default-color);
-    }
-
-    &:not([disabled]) .hint {
-        color: var(--button-hint-color);
-    }
+.primary:not(:disabled):active {
+    background-color: var(--action-color-primary-active);
 }
 
-.text {
-    background-color: var(--button-transparent-background-color);
-    color: var(--button-default-color);
-
-    @media (hover: hover) {
-        &:hover {
-            color: var(--button-text-hover-color);
-        }
-    }
-
-    &:active {
-        color: var(--button-text-active-color);
-    }
-
-    & > .loader {
-        color: var(--button-default-color);
-    }
-
-    &:not([disabled]) .hint {
-        color: var(--button-hint-color);
-    }
+.secondary:not(:disabled):active {
+    background-color: var(--action-color-secondary-active);
 }
 
-/* Disabled */
+.accent:not(:disabled):active {
+    background-color: var(--action-color-accent-active);
+}
 
-.component[disabled] {
-    &:not(.loading) {
-        background-color: var(--button-disabled-background-color);
-        color: var(--button-disabled-color);
-        box-shadow: none;
+.outlined:not(:disabled):active {
+    background-color: var(--action-color-outlined-active);
+    box-shadow: inset 0 0 0 1px var(--button-outline-active);
+}
 
-        &.hint {
-            color: var(--button-disabled-hint-color);
-        }
-    }
+.transparent:not(:disabled):active {
+    background-color: var(--action-color-transparent-active);
+}
 
-    &.transparent {
-        background-color: var(--button-transparent-background-color);
-        color: var(--button-disabled-color);
-    }
+.text:not(:disabled):active {
+    color: var(--typography-color-primary-active);
+}
 
-    &.text {
-        background-color: var(--button-transparent-background-color);
-        color: var(--button-disabled-color);
+.component:disabled:not(.loading) {
+    color: var(--typography-color-disabled);
+    box-shadow: none;
+
+    &:not(.transparent, .text) {
+        background-color: var(--action-color-disabled);
     }
 }

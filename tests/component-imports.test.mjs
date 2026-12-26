@@ -12,14 +12,17 @@ test('public component imports', async (context) => {
     const fixture = await createImportFixture(root, importCases);
     context.after(fixture.cleanup);
 
-    await context.test('all component subpaths provide JS and declarations', async (subcontext) => {
-        for (const component of fixture.components) {
-            await subcontext.test(component.name, async () => {
-                await access(component.module);
-                await access(component.types);
-            });
+    await context.test(
+        'component and token subpaths provide JS and declarations',
+        async (subcontext) => {
+            for (const component of fixture.components) {
+                await subcontext.test(component.name, async () => {
+                    await access(component.module);
+                    await access(component.types);
+                });
+            }
         }
-    });
+    );
 
     await context.test(
         'public stylesheet exports resolve to existing files',

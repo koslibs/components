@@ -8,6 +8,7 @@ import { MONTH_NAMES, monthLabel } from '../utils/date-utils';
 
 import { CalendarMonth, Weekdays } from './calendar-month';
 
+import scrollbarStyles from '../../../styles/scrollbar.module.css';
 import styles from '../panel.module.css';
 
 export function RangeCalendar({
@@ -24,7 +25,7 @@ export function RangeCalendar({
         <div className={styles.rangeCalendar}>
             <div
                 ref={scroll.monthsRef}
-                className={styles.months}
+                className={cn(styles.months, scrollbarStyles.scrollbar)}
                 data-test-id={id('months')}
                 onScroll={scroll.monthsScroll}
             >
@@ -67,7 +68,7 @@ export function RangeCalendar({
                 <Weekdays />
                 <div
                     ref={scroll.calendarRef}
-                    className={styles.calendarMonths}
+                    className={cn(styles.calendarMonths, scrollbarStyles.scrollbar)}
                     data-test-id={id('calendar-months')}
                     onScroll={scroll.calendarScroll}
                 >

@@ -1,6 +1,9 @@
 import cn from 'classnames';
 import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 
+// Import globally so Vite keeps the theme selectors out of the CSS module scope.
+import '../../styles/theme.css';
+
 import colorStyles from './colors.module.css';
 import styles from './index.module.css';
 import presetStyles from './preset.module.css';
@@ -10,7 +13,10 @@ export type TypographyColor =
     | 'inherit'
     | 'primary'
     | 'secondary'
-    | 'inverse'
+    | 'tertiary'
+    | 'disabled'
+    | 'link'
+    | 'attention'
     | 'positive'
     | 'negative';
 
@@ -39,6 +45,16 @@ export type BaseProps = Omit<
     color?: TypographyColor;
 
     /**
+     * Контрастный вариант выбранного цвета в текущей теме. На inherit не влияет.
+     */
+    inverse?: boolean;
+
+    /**
+     * Менять цвет при наведении и нажатии. У inherit и disabled состояний нет.
+     */
+    interactive?: boolean;
+
+    /**
      * Толщина шрифта.
      */
     weight?: TypographyWeight;
@@ -64,40 +80,12 @@ export type BaseProps = Omit<
     dataTestId?: string;
 };
 
-export type TextProps = BaseProps & {
-    /**
-     * Размер шрифта в пикселях.
-     * @default 13
-     */
-    size?: 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 18 | 20;
-
-    /**
-     * HTML-тег, определяющий семантику текста.
-     * @default span
-     */
-    tag?: 'span' | 'p' | 'div' | 'li';
-};
-
-export type TitleProps = BaseProps & {
-    /**
-     * Размер шрифта в пикселях.
-     * @default 28
-     */
-    size?: 13 | 14 | 16 | 20 | 24 | 28 | 32;
-
-    /**
-     * Уровень заголовка выбирается независимо от визуального размера.
-     */
-    tag: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'div';
-};
-
-export type TextElement = HTMLSpanElement | HTMLParagraphElement | HTMLDivElement | HTMLLIElement;
-export type TitleElement = HTMLHeadingElement | HTMLDivElement;
-
 export const getClassName = ({
     size,
     weight,
-    color,
+    color = 'inherit',
+    inverse = false,
+    interactive = false,
     caps,
     monospaceNumbers,
     rowLimit,
@@ -107,7 +95,8 @@ export const getClassName = ({
         styles.component,
         presetStyles[`size-${size}`],
         weight && styles[`weight-${weight}`],
-        color && colorStyles[color],
+        colorStyles[inverse && color !== 'inherit' ? `${color}-inverse` : color],
+        interactive && color !== 'inherit' && color !== 'disabled' && colorStyles.interactive,
         {
             [styles.caps]: caps,
             [styles.monospaceNumbers]: monospaceNumbers,

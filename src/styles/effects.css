@@ -1,0 +1,13 @@
+@layer koslibs {
+    :root,
+    .koslibs-light {
+        --shadow-s: 0 4px 12px rgb(28 26 24 / 12%);
+        --shadow-m: 0 12px 32px -8px rgb(0 0 0 / 20%);
+        --overlay-blur-backdrop: 2px;
+    }
+
+    .koslibs-dark {
+        --shadow-s: 0 4px 12px rgb(0 0 0 / 32%);
+        --shadow-m: 0 12px 32px -8px rgb(0 0 0 / 48%);
+    }
+}

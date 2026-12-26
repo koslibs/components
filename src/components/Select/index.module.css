@@ -1,13 +1,12 @@
-@import '../../styles/theme.css';
 @import './vars.css';
 
 .component {
-    --field-background: var(--select-primary-background-color);
-    --field-color: var(--select-color);
-    --field-label-color: var(--select-label-color);
-    --field-icon-color: var(--select-icon-color);
-    --field-placeholder-color: var(--select-placeholder-color);
-    --field-border: transparent;
+    --field-background: var(--color-neutral-0);
+    --field-color: var(--typography-color-primary);
+    --field-label-color: var(--typography-color-secondary);
+    --field-icon-color: var(--typography-color-secondary);
+    --field-placeholder-color: var(--typography-color-secondary);
+    --field-border: var(--color-neutral-transparent);
 
     display: inline-flex;
     flex-direction: column;
@@ -24,24 +23,24 @@
     }
 
     &.secondary {
-        --field-background: var(--select-secondary-background-color);
+        --field-background: var(--color-neutral-200);
     }
 
     &.readOnly {
-        --field-border: var(--select-read-only-border-color);
+        --field-border: var(--border-color-strong);
     }
 
     &.error {
-        --field-border: var(--select-error-border-color);
+        --field-border: var(--border-color-negative);
     }
 
     &.disabled {
-        --field-background: var(--select-disabled-background-color);
-        --field-color: var(--select-disabled-color);
-        --field-label-color: var(--select-disabled-color);
-        --field-icon-color: var(--select-disabled-color);
-        --field-placeholder-color: var(--select-disabled-color);
-        --field-border: transparent;
+        --field-background: var(--action-color-disabled);
+        --field-color: var(--typography-color-disabled);
+        --field-label-color: var(--typography-color-disabled);
+        --field-icon-color: var(--typography-color-disabled);
+        --field-placeholder-color: var(--typography-color-disabled);
+        --field-border: var(--color-neutral-transparent);
 
         cursor: not-allowed;
     }
@@ -84,20 +83,20 @@
 
 @media (hover: hover) {
     .component:not(.disabled, .readOnly, .error) .field:hover {
-        box-shadow: inset 0 0 0 1px var(--select-hover-border-color);
+        box-shadow: inset 0 0 0 1px var(--border-color-strong);
     }
 }
 
 .component[data-has-outline]:not(.disabled) .field:focus-within,
 .component[data-has-outline].open .field {
     box-shadow: none;
-    outline: 2px solid var(--select-focus-border-color);
+    outline: 2px solid var(--border-color-focus);
     outline-offset: 0;
 }
 
 .component[data-has-outline].error:not(.disabled) .field:focus-within,
 .component[data-has-outline].error.open .field {
-    outline-color: var(--select-error-border-color);
+    outline-color: var(--border-color-negative);
 }
 
 .trigger {
@@ -107,7 +106,7 @@
     padding: var(--size-0);
     border: 0;
     outline: none;
-    background: transparent;
+    background: var(--color-neutral-transparent);
     color: inherit;
     text-align: left;
     cursor: pointer;
@@ -203,11 +202,16 @@
     margin: var(--size-0);
     padding: var(--size-0);
     color: var(--field-icon-color);
+}
 
-    &:hover,
-    &:active {
-        color: var(--field-icon-color);
+@media (hover: hover) {
+    .component .clear:not(:disabled):hover {
+        color: var(--typography-color-secondary-hover);
     }
+}
+
+.component .clear:not(:disabled):active {
+    color: var(--typography-color-secondary-active);
 }
 
 .component.disabled .trigger,
@@ -218,25 +222,25 @@
     cursor: default;
 }
 .component .message {
-    color: var(--select-hint-color);
+    color: var(--typography-color-secondary);
     overflow-wrap: anywhere;
 }
 .component.error .message {
-    color: var(--select-error-message-color);
+    color: var(--input-color-negative);
 }
 .component.disabled .message {
-    color: var(--select-disabled-color);
+    color: var(--typography-color-disabled);
 }
 
 .dropdown {
-    --popover-shadow: var(--select-dropdown-shadow);
+    --popover-shadow: var(--shadow-s);
 
     box-sizing: border-box;
     gap: var(--select-gap);
     padding: var(--size-8);
     border-radius: var(--select-border-radius);
-    background: var(--select-primary-background-color);
-    color: var(--select-color);
+    background: var(--color-neutral-0);
+    color: var(--typography-color-primary);
 }
 
 .search {
@@ -251,8 +255,6 @@
     max-height: var(--select-options-max-height);
     overflow: auto;
     overscroll-behavior: contain;
-    scrollbar-width: thin;
-    scrollbar-color: var(--select-hover-border-color) transparent;
 }
 
 .option {
@@ -267,24 +269,38 @@
     padding: var(--size-0) var(--size-12);
     border: 0;
     border-radius: var(--select-option-border-radius);
-    background: transparent;
-    color: var(--select-color);
+    background: var(--color-neutral-transparent);
+    color: var(--typography-color-primary);
     text-align: left;
     cursor: pointer;
 
+    &:not(:disabled):is(:hover, .active) {
+        background: var(--action-color-highlight-hover);
+    }
+
+    &:not(:disabled):active {
+        background: var(--action-color-highlight-active);
+    }
+
     &.selected {
-        background: var(--select-option-selected-color);
+        background: var(--action-color-selected);
+        color: var(--koslibs-on-gold);
+
+        &:not(:disabled):is(:hover, .active) {
+            background: var(--action-color-selected-hover);
+        }
+
+        &:not(:disabled):active {
+            background: var(--action-color-selected-active);
+        }
+
+        &:disabled {
+            background: var(--action-color-selected-disabled);
+        }
     }
-    &:not(:disabled):hover,
-    &.active {
-        background: var(--select-option-hover-color);
-    }
-    &.selected:not(:disabled):hover,
-    &.selected.active {
-        background: var(--select-option-selected-color);
-    }
+
     &:disabled {
-        color: var(--select-disabled-color);
+        color: var(--typography-color-disabled);
         cursor: not-allowed;
     }
 }
@@ -302,19 +318,21 @@
     justify-content: center;
     width: 18px;
     height: 18px;
-    color: var(--select-icon-color);
+    color: var(--typography-color-secondary);
 }
 
 .checkbox {
-    border: 1px solid var(--select-hover-border-color);
+    border: 1px solid var(--border-color-strong);
     border-radius: var(--border-radius-4);
 }
 
-.option.selected .checkbox {
-    background: var(--select-marker-selected-color);
+.option.selected .marker {
+    color: var(--koslibs-on-gold-muted);
 }
+
 .option:disabled .marker {
-    opacity: 0.5;
+    color: var(--typography-color-disabled);
+    border-color: color-mix(in srgb, var(--border-color-strong) 50%, transparent);
 }
 
 .listState {
@@ -331,5 +349,5 @@
 }
 
 .listHint {
-    color: var(--select-hint-color);
+    color: var(--typography-color-secondary);
 }

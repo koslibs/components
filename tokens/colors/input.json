@@ -1,0 +1,6 @@
+{
+    "input-color-negative": {
+        "light": { "value": "{status-color-negative-foreground}" },
+        "dark": { "value": "{status-color-negative-foreground}" }
+    }
+}

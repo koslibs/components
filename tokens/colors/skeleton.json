@@ -1,0 +1,10 @@
+{
+    "skeleton-color-fill": {
+        "light": { "value": "{color-neutral-600}" },
+        "dark": { "value": "{color-neutral-600}" }
+    },
+    "skeleton-color-fill-inverse": {
+        "light": { "value": "#F5F3EC", "opacity": 0.24 },
+        "dark": { "value": "#211F1D", "opacity": 0.24 }
+    }
+}

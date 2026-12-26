@@ -3,6 +3,8 @@ import { Children, forwardRef, type CSSProperties } from 'react';
 
 import type { SpaceProps } from './types';
 
+import '../../styles/variables.css';
+
 import styles from './index.module.css';
 
 export const Space = forwardRef<HTMLDivElement, SpaceProps>(

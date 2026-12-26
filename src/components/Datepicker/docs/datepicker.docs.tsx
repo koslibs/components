@@ -1,4 +1,5 @@
 import { ComponentDocs } from '../../../docs/component-docs';
+import scrollbarStyles from '../../../styles/scrollbar.module.css?raw';
 import buttonColors from '../../Button/colors.module.css?raw';
 import buttonStyles from '../../Button/index.module.css?raw';
 import buttonVariables from '../../Button/vars.css?raw';
@@ -22,6 +23,7 @@ export function DatepickerDocs() {
             documentation={<DatepickerDocumentation />}
             changelog={changelog}
             cssSources={[
+                { name: 'styles/scrollbar.module.css', content: scrollbarStyles },
                 { name: 'Datepicker/index.module.css', content: componentStyles },
                 { name: 'Datepicker/panel.module.css', content: panelStyles },
                 { name: 'Datepicker/vars.css', content: variables },

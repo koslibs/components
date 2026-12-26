@@ -1,9 +1,9 @@
 .component {
-    background-color: var(--modal-background-color);
-    color: var(--modal-color);
+    background-color: var(--color-neutral-200);
+    color: var(--typography-color-primary);
 
     &::backdrop {
-        background-color: var(--modal-backdrop-color);
-        backdrop-filter: blur(var(--modal-backdrop-blur));
+        background-color: var(--overlay-color-backdrop);
+        backdrop-filter: blur(var(--overlay-blur-backdrop));
     }
 }

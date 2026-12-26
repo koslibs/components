@@ -194,12 +194,9 @@ export function ChipsDocumentation() {
             <TypographyText tag="p" size={14}>
                 Высота 32px, отступы 6/12px, Inter Regular 14/20, скругление 99px, gap 8px. Default,
                 hover, active и disabled независимы от выбора. Переходы цвета длятся 100ms и
-                отключаются при prefers-reduced-motion. Длинные подписи сохраняются целиком; для
-                настройки используйте CSS-переменные --chips-*. Для выбранных чипов secondary
-                доступны --chips-secondary-selected-background,
-                --chips-secondary-selected-hover-background,
-                --chips-secondary-selected-active-background и
-                --chips-secondary-disabled-selected-background.
+                отключаются при prefers-reduced-motion. Длинные подписи сохраняются целиком.
+                Выбранные чипы используют --action-color-selected, в варианте secondary —
+                --action-color-secondary.
             </TypographyText>
             <TypographyTitle tag="h2" size={20}>
                 Миграция на 2.0

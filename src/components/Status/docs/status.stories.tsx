@@ -15,7 +15,7 @@ const meta = {
             page: StatusDocs,
             description: {
                 component:
-                    'Status отображает короткую подпись состояния в плашке. Размеры 20/24/32/40, формы rectangular/rounded, восемь цветов и независимые декоративные аддоны. По умолчанию — 24 / rectangular / grey.',
+                    'Status отображает короткую подпись состояния в плашке. Размеры 20/24/32/40, формы rectangular/rounded, пять смысловых ролей, восемь цветов и независимые декоративные аддоны. По умолчанию — 24 / rectangular / grey.',
             },
         },
     },
@@ -32,7 +32,21 @@ const meta = {
         shape: { control: 'select', options: ['rectangular', 'rounded'] },
         color: {
             control: 'select',
-            options: ['green', 'orange', 'red', 'blue', 'grey', 'teal', 'purple', 'sand'],
+            options: [
+                'positive',
+                'attention',
+                'negative',
+                'info',
+                'neutral',
+                'green',
+                'orange',
+                'red',
+                'blue',
+                'grey',
+                'teal',
+                'purple',
+                'sand',
+            ],
         },
         message: { control: 'text' },
         uppercase: { control: 'boolean' },

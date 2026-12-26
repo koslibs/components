@@ -1,5 +1,11 @@
 # Input
 
+## 3.0.0
+
+### Изменено
+
+- Поверхности primary и secondary используют neutral-0 и neutral-200. Текст и крестик используют Typography, рамки — Border. Для текста ошибки используйте `--input-color-negative` вместо `--input-error-message-color`.
+
 ## 1.13.0
 
 - Курсор `not-allowed` в disabled-состоянии применяется также к обёртке, внешней подписи и подсказке.

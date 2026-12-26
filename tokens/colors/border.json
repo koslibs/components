@@ -1,0 +1,18 @@
+{
+    "border-color-subtle": {
+        "light": { "value": "{color-neutral-600}" },
+        "dark": { "value": "{color-neutral-600}" }
+    },
+    "border-color-strong": {
+        "light": { "value": "{color-neutral-700}" },
+        "dark": { "value": "{color-neutral-800}" }
+    },
+    "border-color-focus": {
+        "light": { "value": "{color-orange-700}" },
+        "dark": { "value": "{color-orange-700}" }
+    },
+    "border-color-negative": {
+        "light": { "value": "#EF5350" },
+        "dark": { "value": "#EF5350" }
+    }
+}

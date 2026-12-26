@@ -1,6 +1,8 @@
 import cn from 'classnames';
 import React, { useId } from 'react';
 
+import '../../styles/variables.css';
+
 import colorStyles from './colors.module.css';
 import styles from './index.module.css';
 import presetStyles from './preset.module.css';
@@ -73,6 +75,7 @@ export const Spinner = ({ visible, size = 24, className, id, dataTestId, style }
             id={id}
         >
             <defs>
+                {/* White keeps the luminance mask opaque. The gradient supplies the visible color. */}
                 <mask id={uniqId}>
                     <circle
                         cx="50%"
@@ -80,7 +83,7 @@ export const Spinner = ({ visible, size = 24, className, id, dataTestId, style }
                         r={radius}
                         strokeWidth={lineWidth}
                         strokeLinecap="round"
-                        stroke="#fff"
+                        stroke="white"
                         strokeDashoffset={-rotationAngle}
                         strokeDasharray={strokeDasharray}
                         pathLength={pathLength}

@@ -102,7 +102,7 @@ test('falls forward then backward when selection is removed or disabled without 
 });
 
 [false, true].forEach((controlled) => {
-    test(`keeps all-disabled tabs visible and restores selection (${controlled ? 'controlled' : 'uncontrolled'})`, () => {
+    test(`keeps the selected indicator while all tabs are disabled (${controlled ? 'controlled' : 'uncontrolled'})`, () => {
         const onChange = rstest.fn();
         const disabledItems = items.map((item) => ({ ...item, disabled: true }));
         const example = (nextItems: TabProps[]) => (
@@ -121,8 +121,8 @@ test('falls forward then backward when selection is removed or disabled without 
         expect(list).not.toBeNull();
         expect(list?.querySelectorAll('button').length).toBe(items.length);
         expect(container.textContent).toBe('First0Disabled3Second2Last');
-        expect(selected()).toBeUndefined();
-        expect(container.querySelector('[data-test-id="tabs-indicator"]')).toBeNull();
+        expect(selected()).toBe('Second2');
+        expect(container.querySelector('[data-test-id="tabs-indicator"]')).not.toBeNull();
         const second = tab('second');
         for (const item of disabledItems) {
             expect(tab(item.id).disabled).toBe(true);
@@ -141,9 +141,8 @@ test('falls forward then backward when selection is removed or disabled without 
         expect(container.querySelector('[data-test-id="tabs-list"]')).toBe(list);
         expect(tab('second')).toBe(second);
         expect(second.disabled).toBe(true);
-        expect(selected()).toBeUndefined();
-        expect(indicator?.isConnected).toBe(false);
-        expect(container.querySelector('[data-test-id="tabs-indicator"]')).toBeNull();
+        expect(selected()).toBe('Second2');
+        expect(container.querySelector('[data-test-id="tabs-indicator"]')).not.toBeNull();
         expect(onChange).not.toHaveBeenCalled();
     });
 });
@@ -159,8 +158,15 @@ test('first enabled/default/unknown values and empty sets have deterministic fal
     render(<Tabs children={tabs([])} dataTestId="tabs" />);
     expect(container.childNodes.length).toBe(0);
     expect(container.querySelector('[data-test-id="tabs-list"]')).toBeNull();
-    render(<Tabs children={tabs(items.map((item) => ({ ...item, disabled: true })))} />);
+    render(
+        <Tabs
+            children={tabs(items.map((item) => ({ ...item, disabled: true })))}
+            dataTestId="tabs"
+        />
+    );
     expect(container.textContent).toBe('First0Disabled3Second2Last');
+    expect(selected()).toBeUndefined();
+    expect(container.querySelector('[data-test-id="tabs-indicator"]')).toBeNull();
     render(<Tabs children={tabs(items)} />);
     expect(selected()).toBe('First0');
 });

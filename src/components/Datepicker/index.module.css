@@ -1,12 +1,11 @@
-@import '../../styles/theme.css';
 @import './vars.css';
 
 .component {
-    --field-background: var(--input-primary-background-color);
-    --field-color: var(--input-color);
-    --field-label-color: var(--input-label-color);
-    --field-icon-color: var(--input-icon-color);
-    --field-border: transparent;
+    --field-background: var(--color-neutral-0);
+    --field-color: var(--typography-color-primary);
+    --field-label-color: var(--typography-color-secondary);
+    --field-icon-color: var(--typography-color-secondary);
+    --field-border: var(--color-neutral-transparent);
 
     display: inline-flex;
     flex-direction: column;
@@ -23,23 +22,23 @@
     }
 
     &.secondary {
-        --field-background: var(--input-secondary-background-color);
+        --field-background: var(--color-neutral-200);
     }
 
     &.readOnly {
-        --field-border: var(--input-read-only-border-color);
+        --field-border: var(--border-color-strong);
     }
 
     &.error {
-        --field-border: var(--input-error-border-color);
+        --field-border: var(--border-color-negative);
     }
 
     &.disabled {
-        --field-background: var(--input-disabled-background-color);
-        --field-color: var(--input-disabled-color);
-        --field-label-color: var(--input-disabled-color);
-        --field-icon-color: var(--input-disabled-color);
-        --field-border: transparent;
+        --field-background: var(--action-color-disabled);
+        --field-color: var(--typography-color-disabled);
+        --field-label-color: var(--typography-color-disabled);
+        --field-icon-color: var(--typography-color-disabled);
+        --field-border: var(--color-neutral-transparent);
         cursor: not-allowed;
     }
 }
@@ -85,20 +84,20 @@
 
 @media (hover: hover) {
     .component:not(.disabled, .readOnly, .error) .field:hover {
-        box-shadow: inset 0 0 0 1px var(--input-hover-border-color);
+        box-shadow: inset 0 0 0 1px var(--border-color-strong);
     }
 }
 
 .component.hasOutline:not(.disabled) .field:focus-within,
 .component.hasOutline.open .field {
     box-shadow: none;
-    outline: 2px solid var(--input-focus-border-color);
+    outline: 2px solid var(--border-color-focus);
     outline-offset: 0;
 }
 
 .component.hasOutline.error .field:focus-within,
 .component.hasOutline.error.open .field {
-    outline-color: var(--input-error-border-color);
+    outline-color: var(--border-color-negative);
 }
 
 .trigger {
@@ -108,7 +107,7 @@
     padding: 0;
     border: 0;
     outline: none;
-    background: transparent;
+    background: var(--color-neutral-transparent);
     color: inherit;
     text-align: left;
     cursor: pointer;
@@ -138,7 +137,7 @@
 }
 
 .placeholder {
-    color: var(--input-placeholder-color);
+    color: var(--typography-color-secondary);
 }
 
 .label,
@@ -191,13 +190,18 @@
     color: var(--field-icon-color);
 }
 
-.component .clear:hover,
-.component .clear:active {
-    color: var(--field-icon-color);
+@media (hover: hover) {
+    .component .clear:not(:disabled):hover {
+        color: var(--typography-color-secondary-hover);
+    }
+}
+
+.component .clear:not(:disabled):active {
+    color: var(--typography-color-secondary-active);
 }
 
 .component.hasOutline .clear:focus-visible {
-    outline: 2px solid var(--input-focus-border-color);
+    outline: 2px solid var(--border-color-focus);
 }
 
 .component.disabled .trigger,
@@ -206,7 +210,7 @@
 }
 
 .component.disabled .placeholder {
-    color: var(--input-disabled-color);
+    color: var(--typography-color-disabled);
 }
 
 .component.readOnly:not(.disabled) .trigger {
@@ -214,16 +218,16 @@
 }
 
 .component .message {
-    color: var(--input-hint-color);
+    color: var(--typography-color-secondary);
     overflow-wrap: anywhere;
 }
 
 .component.error .message {
-    color: var(--input-error-message-color);
+    color: var(--input-color-negative);
 }
 
 .component.disabled .message {
-    color: var(--input-disabled-color);
+    color: var(--typography-color-disabled);
 }
 
 .popup {

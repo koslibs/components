@@ -6,12 +6,9 @@
 }
 
 .dark {
-    --collapse-color: #f5f3ec;
-    --collapse-hover-color: #e0dbce;
-
     padding: var(--size-16);
-    background: #1c1a18;
-    color: #f5f3ec;
+    background: var(--color-neutral-0);
+    color: var(--typography-color-primary);
     border-radius: var(--border-radius-8);
 }
 
@@ -22,10 +19,12 @@
     box-sizing: border-box;
     padding: var(--size-24);
     border: 0;
+    background: var(--color-neutral-200);
+    color: var(--typography-color-primary);
     border-radius: var(--border-radius-12);
     font-family: var(--font-primary);
 
     &::backdrop {
-        background: rgba(0, 0, 0, 0.4);
+        background: var(--overlay-color-backdrop);
     }
 }

@@ -9,6 +9,7 @@ import { TypographyText } from '../../Typography/text';
 import type { SelectState } from '../hooks/use-select-state';
 import type { SelectProps } from '../types';
 
+import scrollbarStyles from '../../../styles/scrollbar.module.css';
 import styles from '../index.module.css';
 
 type Props = Pick<
@@ -58,7 +59,7 @@ export function SelectDropdown({
             )}
             {options.length === 0 && (
                 <div
-                    className={cn(styles.listState, styles.listHint)}
+                    className={cn(styles.listState, scrollbarStyles.scrollbar, styles.listHint)}
                     data-test-id={getDataTestId('empty')}
                 >
                     <TypographyText>{noResultsText}</TypographyText>
@@ -68,7 +69,10 @@ export function SelectDropdown({
                 </div>
             )}
             {options.length > 0 && (
-                <div className={styles.options} data-test-id={getDataTestId('options')}>
+                <div
+                    className={cn(styles.options, scrollbarStyles.scrollbar)}
+                    data-test-id={getDataTestId('options')}
+                >
                     {options.map((option) => {
                         const selected = selectedIds.includes(option.id);
                         return (

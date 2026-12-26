@@ -10,6 +10,6 @@
     max-width: 280px;
     padding: var(--size-12);
     border-radius: var(--border-radius-8);
-    background: #212512;
-    color: #f5f3ec;
+    background: var(--color-neutral-1200);
+    color: var(--typography-color-primary-inverse);
 }

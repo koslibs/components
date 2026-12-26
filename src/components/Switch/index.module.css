@@ -1,4 +1,3 @@
-@import '../../styles/variables.css';
 @import './vars.css';
 
 .component {
@@ -24,7 +23,7 @@
     position: absolute;
     inset: 0;
     border-radius: var(--border-radius-pill);
-    background: var(--switch-track-background);
+    background: var(--color-neutral-900);
     transition: background-color 200ms ease-out;
     pointer-events: none;
 }
@@ -36,7 +35,7 @@
     width: var(--switch-thumb-size);
     height: var(--switch-thumb-size);
     border-radius: var(--border-radius-circle);
-    background: var(--switch-thumb-background);
+    background: var(--color-neutral-200);
     transition:
         transform 200ms ease-out,
         background-color 200ms ease-out;
@@ -44,11 +43,11 @@
 }
 
 .input:checked + .track {
-    background: var(--switch-track-checked-background);
+    background: var(--action-color-selected);
 }
 
 .input:checked + .track::before {
-    background: var(--switch-thumb-checked-background);
+    background: var(--koslibs-on-gold-thumb);
     transform: translateX(
         calc(var(--switch-width) - var(--switch-thumb-size) - 2 * var(--switch-inset))
     );
@@ -56,16 +55,16 @@
 
 @media (hover: hover) {
     .input:not(:disabled):hover + .track {
-        background: var(--switch-track-hover-background);
+        background: var(--color-neutral-1000);
     }
 
     .input:checked:not(:disabled):hover + .track {
-        background: var(--switch-track-checked-hover-background);
+        background: var(--action-color-selected-hover);
     }
 }
 
 .input:focus-visible + .track {
-    outline: 2px solid var(--switch-focus-color);
+    outline: 2px solid var(--border-color-focus);
     outline-offset: 2px;
 }
 
@@ -74,15 +73,15 @@
 }
 
 .input:disabled:not(:checked) + .track {
-    background: var(--switch-track-disabled-background);
+    background: var(--action-color-disabled);
 }
 
 .input:disabled:checked + .track {
-    opacity: 0.5;
+    background: var(--action-color-selected-disabled);
 }
 
 .input:disabled + .track::before {
-    background: var(--switch-thumb-disabled-background);
+    background: var(--color-neutral-800);
 }
 
 @media (prefers-reduced-motion: reduce) {

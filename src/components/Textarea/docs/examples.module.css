@@ -4,7 +4,7 @@
     gap: var(--size-24);
     padding: var(--size-24);
     border-radius: var(--border-radius-12);
-    background: #eae7de;
+    background: var(--color-neutral-400);
 }
 
 .example {

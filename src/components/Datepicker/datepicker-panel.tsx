@@ -16,6 +16,7 @@ import { useDatepickerValue } from './hooks/use-datepicker-value';
 import type { DatepickerPanelProps } from './types';
 import { LAST_MONTH, monthLabel } from './utils/date-utils';
 
+import scrollbarStyles from '../../styles/scrollbar.module.css';
 import styles from './panel.module.css';
 
 export function DatepickerPanel(props: DatepickerPanelProps) {
@@ -56,7 +57,12 @@ export function DatepickerPanel(props: DatepickerPanelProps) {
     return (
         <div
             id={panelId}
-            className={cn(styles.panel, range && styles.range, className)}
+            className={cn(
+                styles.panel,
+                scrollbarStyles.scrollbar,
+                range && styles.range,
+                className
+            )}
             style={style}
             role="dialog"
             data-test-id={dataTestId}

@@ -1,0 +1,6 @@
+{
+    "overlay-color-backdrop": {
+        "light": { "value": "#000000", "opacity": 0.7 },
+        "dark": { "value": "#000000", "opacity": 0.6 }
+    }
+}

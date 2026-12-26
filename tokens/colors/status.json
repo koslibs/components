@@ -1,0 +1,106 @@
+{
+    "status-color-green-foreground": {
+        "light": { "value": "#08752A" },
+        "dark": { "value": "#A2E6B4" }
+    },
+    "status-color-positive-foreground": {
+        "light": { "value": "{status-color-green-foreground}" },
+        "dark": { "value": "{status-color-green-foreground}" }
+    },
+    "status-color-green-background": {
+        "light": { "value": "#D1F1D7" },
+        "dark": { "value": "#2A5942" }
+    },
+    "status-color-positive-background": {
+        "light": { "value": "{status-color-green-background}" },
+        "dark": { "value": "{status-color-green-background}" }
+    },
+    "status-color-orange-foreground": {
+        "light": { "value": "#9A4600" },
+        "dark": { "value": "#FFCA90" }
+    },
+    "status-color-attention-foreground": {
+        "light": { "value": "{status-color-orange-foreground}" },
+        "dark": { "value": "{status-color-orange-foreground}" }
+    },
+    "status-color-orange-background": {
+        "light": { "value": "#FFE6CC" },
+        "dark": { "value": "#694825" }
+    },
+    "status-color-attention-background": {
+        "light": { "value": "{status-color-orange-background}" },
+        "dark": { "value": "{status-color-orange-background}" }
+    },
+    "status-color-red-foreground": {
+        "light": { "value": "#B42318" },
+        "dark": { "value": "#FFB5AE" }
+    },
+    "status-color-negative-foreground": {
+        "light": { "value": "{status-color-red-foreground}" },
+        "dark": { "value": "{status-color-red-foreground}" }
+    },
+    "status-color-red-background": {
+        "light": { "value": "#FDE0DF" },
+        "dark": { "value": "#78413C" }
+    },
+    "status-color-negative-background": {
+        "light": { "value": "{status-color-red-background}" },
+        "dark": { "value": "{status-color-red-background}" }
+    },
+    "status-color-blue-foreground": {
+        "light": { "value": "#175CD3" },
+        "dark": { "value": "#A9CCFF" }
+    },
+    "status-color-info-foreground": {
+        "light": { "value": "{status-color-blue-foreground}" },
+        "dark": { "value": "{status-color-blue-foreground}" }
+    },
+    "status-color-blue-background": {
+        "light": { "value": "#DDEBFF" },
+        "dark": { "value": "#35537A" }
+    },
+    "status-color-info-background": {
+        "light": { "value": "{status-color-blue-background}" },
+        "dark": { "value": "{status-color-blue-background}" }
+    },
+    "status-color-grey-foreground": {
+        "light": { "value": "#535862" },
+        "dark": { "value": "#CBD0D8" }
+    },
+    "status-color-neutral-foreground": {
+        "light": { "value": "{status-color-grey-foreground}" },
+        "dark": { "value": "{status-color-grey-foreground}" }
+    },
+    "status-color-grey-background": {
+        "light": { "value": "#E9EAEC" },
+        "dark": { "value": "#4D5159" }
+    },
+    "status-color-neutral-background": {
+        "light": { "value": "{status-color-grey-background}" },
+        "dark": { "value": "{status-color-grey-background}" }
+    },
+    "status-color-teal-foreground": {
+        "light": { "value": "#0B6B60" },
+        "dark": { "value": "#87DDCF" }
+    },
+    "status-color-teal-background": {
+        "light": { "value": "#D4F1ED" },
+        "dark": { "value": "#235855" }
+    },
+    "status-color-purple-foreground": {
+        "light": { "value": "#6941C6" },
+        "dark": { "value": "#CFB9FF" }
+    },
+    "status-color-purple-background": {
+        "light": { "value": "#E9E2FF" },
+        "dark": { "value": "#5B4679" }
+    },
+    "status-color-sand-foreground": {
+        "light": { "value": "{color-neutral-900}" },
+        "dark": { "value": "{color-neutral-1200}" }
+    },
+    "status-color-sand-background": {
+        "light": { "value": "{color-neutral-400}" },
+        "dark": { "value": "#5B534A" }
+    }
+}

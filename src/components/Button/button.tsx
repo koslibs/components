@@ -11,6 +11,9 @@ import React, {
 import { Spinner } from '../Spinner';
 import { TypographyText } from '../Typography/text';
 
+import '../../styles/theme.css';
+import './vars.css';
+
 import colorStyles from './colors.module.css';
 import styles from './index.module.css';
 
@@ -126,8 +129,61 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
         const { disabled, type = 'button', ...restButtonProps } = restProps;
 
-        const buttonChildren = (
-            <React.Fragment>
+        useEffect(() => {
+            if (loading) {
+                window.clearTimeout(timerId.current);
+                setLoaderTimePassed(false);
+
+                timerId.current = window.setTimeout(() => {
+                    setLoaderTimePassed(true);
+                }, 500);
+            }
+        }, [loading]);
+        useEffect(
+            () => () => {
+                window.clearTimeout(timerId.current);
+            },
+            []
+        );
+
+        const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+            if (disabled || showLoader) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                return;
+            }
+
+            onClick?.(e);
+        };
+
+        return (
+            <button
+                {...restButtonProps}
+                className={cn(
+                    styles.component,
+                    styles[view],
+                    styles[`size-${size}`],
+                    styles[shape],
+                    colorStyles.component,
+                    colorStyles[view],
+                    {
+                        [styles.block]: block,
+                        [styles.loading]: showLoader,
+                        [styles.withRightAddon]: Boolean(rightAddon),
+                        [styles.withLeftAddon]: Boolean(leftAddon),
+                        [colorStyles.loading]: showLoader,
+                    },
+                    className
+                )}
+                data-test-id={dataTestId}
+                data-block={block || undefined}
+                type={type}
+                disabled={disabled || showLoader}
+                aria-busy={showLoader}
+                onClick={handleClick}
+                ref={ref}
+            >
                 {leftAddon && (
                     <TypographyText size={textSize} weight="medium" className={styles.addons}>
                         {leftAddon}
@@ -167,65 +223,6 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
                         {rightAddon}
                     </TypographyText>
                 )}
-            </React.Fragment>
-        );
-
-        useEffect(() => {
-            if (loading) {
-                window.clearTimeout(timerId.current);
-                setLoaderTimePassed(false);
-
-                timerId.current = window.setTimeout(() => {
-                    setLoaderTimePassed(true);
-                }, 500);
-            }
-        }, [loading]);
-
-        useEffect(
-            () => () => {
-                window.clearTimeout(timerId.current);
-            },
-            []
-        );
-
-        const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-            if (disabled || showLoader) {
-                e.preventDefault();
-                e.stopPropagation();
-
-                return;
-            }
-            onClick?.(e);
-        };
-
-        return (
-            <button
-                {...restButtonProps}
-                className={cn(
-                    styles.component,
-                    styles[view],
-                    styles[`size-${size}`],
-                    styles[shape],
-                    colorStyles.component,
-                    colorStyles[view],
-                    {
-                        [styles.block]: block,
-                        [styles.loading]: showLoader,
-                        [styles.withRightAddon]: Boolean(rightAddon),
-                        [styles.withLeftAddon]: Boolean(leftAddon),
-                        [colorStyles.loading]: showLoader,
-                    },
-                    className
-                )}
-                data-test-id={dataTestId}
-                data-block={block || undefined}
-                type={type}
-                disabled={disabled || showLoader}
-                aria-busy={showLoader}
-                onClick={handleClick}
-                ref={ref}
-            >
-                {buttonChildren}
             </button>
         );
     }

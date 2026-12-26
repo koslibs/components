@@ -16,8 +16,8 @@ import { SidepanelContext } from '../../context';
 import { useDialogTransition } from '../../hooks/use-dialog-transition';
 import type { SidepanelProps } from '../../types';
 
+import scrollbarStyles from '../../../../styles/scrollbar.module.css';
 import styles from '../../index.module.css';
-import scrollbarStyles from '../../scrollbar.module.css';
 
 type SurfaceProps = Omit<SidepanelProps, 'getPortalContainer'> & {
     onExited: VoidFunction;

@@ -23,7 +23,21 @@ import variables from '../vars.css?raw';
 
 import { Status } from '..';
 
-const colors = ['green', 'orange', 'red', 'blue', 'grey', 'teal', 'purple', 'sand'] as const;
+const colors = [
+    'positive',
+    'attention',
+    'negative',
+    'info',
+    'neutral',
+    'green',
+    'orange',
+    'red',
+    'blue',
+    'grey',
+    'teal',
+    'purple',
+    'sand',
+] as const;
 const sizes = [40, 32, 24, 20] as const;
 const shapes = ['rectangular', 'rounded'] as const;
 
@@ -66,7 +80,7 @@ function ProcessExample() {
         <div className={styles.process}>
             <div role="status" aria-live="polite" aria-atomic="true">
                 <Status
-                    color={complete ? 'green' : 'blue'}
+                    color={complete ? 'positive' : 'info'}
                     leftAddon={
                         complete ? (
                             <TickIcon width={12} height={12} />
@@ -96,7 +110,7 @@ function Documentation() {
             <Controls />
             <Example
                 title="Размеры, формы и цвета"
-                description="Высота — 20/24/32/40 px; горизонтальные отступы — 8/12/16/20 px. Inter Medium: 12 px для размеров 20/24, 14 px для 32/40. Цвет sand использует фон #EDE9DE."
+                description="Высота — 20/24/32/40 px; горизонтальные отступы — 8/12/16/20 px. Inter Medium: 12 px для размеров 20/24, 14 px для 32/40. Для результата действия укажите positive, attention, negative, info или neutral. Для категорий доступны восемь цветов."
             >
                 <div className={styles.matrix} data-test-id="status-matrix">
                     {sizes.flatMap((size) =>

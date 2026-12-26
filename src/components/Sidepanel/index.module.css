@@ -1,4 +1,3 @@
-@import '../../styles/theme.css';
 @import './vars.css';
 
 .component {
@@ -20,8 +19,8 @@
     border-radius: var(--border-radius-0);
     outline: none;
     overflow: hidden;
-    background: var(--sidepanel-background-color);
-    color: var(--sidepanel-color);
+    background: var(--color-neutral-200);
+    color: var(--typography-color-primary);
     font-family: var(--font-primary);
     transform: translateX(100%);
     transition: transform var(--sidepanel-animation-duration) ease-in-out;
@@ -38,7 +37,7 @@
             position: sticky;
             top: 0;
             z-index: 1;
-            background: var(--sidepanel-background-color);
+            background: var(--color-neutral-200);
         }
 
         & > .content {
@@ -52,8 +51,8 @@
     }
 
     &::backdrop {
-        background: var(--sidepanel-backdrop-color);
-        backdrop-filter: blur(var(--sidepanel-backdrop-blur));
+        background: var(--overlay-color-backdrop);
+        backdrop-filter: blur(var(--overlay-blur-backdrop));
         opacity: 0;
         transition: opacity var(--sidepanel-animation-duration) ease-in-out;
     }

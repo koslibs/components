@@ -7,7 +7,7 @@ import {
 } from '@koslibs/builder/storybook/blocks';
 
 import { ComponentDocs } from '../../../docs/component-docs';
-import modalVariables from '../../Modal/vars.css?raw';
+import scrollbarStyles from '../../../styles/scrollbar.module.css?raw';
 
 import { Content, Footer, Header, Sidepanel } from '..';
 
@@ -16,7 +16,6 @@ import contentStyles from '../components/content/index.module.css?raw';
 import footerStyles from '../components/footer/index.module.css?raw';
 import headerStyles from '../components/header/index.module.css?raw';
 import componentStyles from '../index.module.css?raw';
-import scrollbarStyles from '../scrollbar.module.css?raw';
 import variables from '../vars.css?raw';
 
 import { ManagedPanelExample, PanelExample } from './examples';
@@ -50,8 +49,9 @@ function Documentation() {
                     документации Sidepanel в Figma
                 </a>
                 . Ширина — 500 px, на экране уже 500 px — вся ширина. Панель занимает высоту окна,
-                без скруглений и дивайдеров. Отступы — 24 px; бекдроп, как у Modal: чёрный 70%, blur
-                2 px.
+                без скруглений и дивайдеров. Отступы — 24 px. Подложка использует
+                --overlay-color-backdrop с непрозрачностью 70% в Light и 60% в Dark. Размытие
+                составляет 2 px.
             </p>
             <Primary />
             <div className={styles.scroll}>
@@ -300,8 +300,7 @@ export function SidepanelDocs() {
             cssSources={[
                 { name: 'Sidepanel/index.module.css', content: componentStyles },
                 { name: 'Sidepanel/vars.css', content: variables },
-                { name: 'Sidepanel/scrollbar.module.css', content: scrollbarStyles },
-                { name: 'Modal/vars.css', content: modalVariables },
+                { name: 'styles/scrollbar.module.css', content: scrollbarStyles },
                 { name: 'Sidepanel/Header', content: headerStyles },
                 { name: 'Sidepanel/Content', content: contentStyles },
                 { name: 'Sidepanel/Footer', content: footerStyles },

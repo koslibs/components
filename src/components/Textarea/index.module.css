@@ -1,13 +1,12 @@
-@import '../../styles/theme.css';
 @import './vars.css';
 
 .component {
-    --field-background: var(--input-primary-background-color);
-    --field-border: var(--input-border-color);
-    --field-color: var(--input-color);
-    --field-label-color: var(--input-label-color);
-    --field-placeholder-color: var(--input-placeholder-color);
-    --field-icon-color: var(--input-icon-color);
+    --field-background: var(--color-neutral-0);
+    --field-border: var(--color-neutral-transparent);
+    --field-color: var(--typography-color-primary);
+    --field-label-color: var(--typography-color-secondary);
+    --field-placeholder-color: var(--typography-color-secondary);
+    --field-icon-color: var(--typography-color-secondary);
 
     display: inline-flex;
     flex-direction: column;
@@ -25,24 +24,24 @@
     }
 
     &[data-view='secondary'] {
-        --field-background: var(--input-secondary-background-color);
+        --field-background: var(--color-neutral-200);
     }
 
     &[data-read-only] {
-        --field-border: var(--input-read-only-border-color);
+        --field-border: var(--border-color-strong);
     }
 
     &[data-error] {
-        --field-border: var(--input-error-border-color);
+        --field-border: var(--border-color-negative);
     }
 
     &[data-disabled] {
-        --field-background: var(--input-disabled-background-color);
-        --field-border: transparent;
-        --field-color: var(--input-disabled-color);
-        --field-label-color: var(--input-disabled-color);
-        --field-placeholder-color: var(--input-disabled-color);
-        --field-icon-color: var(--input-disabled-color);
+        --field-background: var(--action-color-disabled);
+        --field-border: var(--color-neutral-transparent);
+        --field-color: var(--typography-color-disabled);
+        --field-label-color: var(--typography-color-disabled);
+        --field-placeholder-color: var(--typography-color-disabled);
+        --field-icon-color: var(--typography-color-disabled);
 
         cursor: not-allowed;
     }
@@ -63,18 +62,18 @@
 
 @media (hover: hover) {
     .component:not([data-disabled], [data-read-only], [data-error]) .field:hover {
-        box-shadow: inset 0 0 0 1px var(--input-hover-border-color);
+        box-shadow: inset 0 0 0 1px var(--border-color-strong);
     }
 }
 
 .component[data-has-outline]:not([data-disabled]) .field:focus-within {
     box-shadow: none;
-    outline: 2px solid var(--input-focus-border-color);
+    outline: 2px solid var(--border-color-focus);
     outline-offset: 0;
 }
 
 .component[data-has-outline][data-error]:not([data-disabled]) .field:focus-within {
-    outline-color: var(--input-error-border-color);
+    outline-color: var(--border-color-negative);
 }
 
 .component[data-disabled] .field,
@@ -171,7 +170,7 @@
     border: 0;
     border-radius: var(--border-radius-0);
     outline: none;
-    background: transparent;
+    background: var(--color-neutral-transparent);
     color: var(--field-color);
     font-family: var(--font-primary);
     font-size: var(--textarea-font-size);
@@ -181,32 +180,6 @@
     overflow-wrap: break-word;
     resize: none;
     appearance: none;
-    scrollbar-color: auto;
-    scrollbar-width: auto;
-
-    &::-webkit-scrollbar {
-        width: 6px;
-        height: 6px;
-        background: transparent;
-    }
-
-    &::-webkit-scrollbar-button {
-        display: none;
-        width: 0;
-        height: 0;
-    }
-
-    &::-webkit-scrollbar-track,
-    &::-webkit-scrollbar-track-piece,
-    &::-webkit-scrollbar-corner {
-        background: transparent;
-    }
-
-    &::-webkit-scrollbar-thumb {
-        border-radius: var(--border-radius-pill);
-        background: var(--field-icon-color);
-    }
-
     &::placeholder {
         color: var(--field-placeholder-color);
         opacity: 1;
@@ -215,13 +188,6 @@
     &:disabled {
         opacity: 1;
         -webkit-text-fill-color: var(--field-color);
-    }
-}
-
-@supports not selector(::-webkit-scrollbar) {
-    .textarea {
-        scrollbar-width: thin;
-        scrollbar-color: var(--field-icon-color) transparent;
     }
 }
 
@@ -237,14 +203,10 @@
     min-height: 0;
     margin: var(--size-0) var(--size-4-neg);
     padding: var(--size-0);
-    background: transparent;
+    background: var(--color-neutral-transparent);
     color: var(--field-icon-color);
 
     &:hover,
-    &:active {
-        color: var(--field-icon-color);
-    }
-
     & svg {
         display: block;
         width: var(--input-icon-size);
@@ -252,15 +214,25 @@
     }
 }
 
+@media (hover: hover) {
+    .component .clear:not(:disabled):hover {
+        color: var(--typography-color-secondary-hover);
+    }
+}
+
+.component .clear:not(:disabled):active {
+    color: var(--typography-color-secondary-active);
+}
+
 .component .message {
-    color: var(--input-hint-color);
+    color: var(--typography-color-secondary);
     overflow-wrap: anywhere;
 }
 
 .component[data-error] .message {
-    color: var(--input-error-message-color);
+    color: var(--input-color-negative);
 }
 
 .component[data-disabled] .message {
-    color: var(--input-disabled-color);
+    color: var(--typography-color-disabled);
 }

@@ -7,8 +7,8 @@ export const importCases = [
         includes: {
             js: [/IMPORT_TEST_CHIPS/, /TypographyText/, /Choose dates/],
             css: [
-                /--chips-selected-background/,
-                /--chips-disabled-selected-background/,
+                /var\(--action-color-selected\)/,
+                /var\(--action-color-selected-disabled\)/,
                 /flex-wrap:\s*wrap/,
                 /@font-face/,
                 /--datepicker-panel-width/,
@@ -62,9 +62,9 @@ export const importCases = [
             ],
             css: [
                 /--datepicker-panel-width/,
-                /--datepicker-selected-background/,
+                /var\(--action-color-selected\)/,
                 /::-webkit-scrollbar-button/,
-                /--input-/,
+                /var\(--color-neutral-0\)/,
                 /--button-/,
                 /--popover-/,
             ],
@@ -81,9 +81,9 @@ export const importCases = [
         includes: {
             js: [/IMPORT_TEST_SIDEPANEL/, /showModal/, /SidepanelFooter/, /TypographyText/],
             css: [
-                /--sidepanel-background-color/,
+                /var\(--color-neutral-200\)/,
                 /--sidepanel-animation-duration/,
-                /--sidepanel-scrollbar-color/,
+                /var\(--color-neutral-700\)/,
                 /::-webkit-scrollbar-button/,
                 /translate(?:X)?\(100%\)/,
                 /::backdrop/,
@@ -99,7 +99,7 @@ export const importCases = [
             css: [
                 /data-sidepanel-footer-sticky/,
                 /--select-/,
-                /--input-/,
+                /--input-(?!color-)/,
                 /--popover-/,
                 /--collapse-/,
             ],
@@ -110,11 +110,21 @@ export const importCases = [
         render: '<Skeleton dataTestId="IMPORT_TEST_SKELETON" style={{ height: 176 }} />',
         includes: {
             js: [/IMPORT_TEST_SKELETON/],
-            css: [/--skeleton-background-color/, /--skeleton-animation-duration/],
+            css: [
+                /var\(--skeleton-color-fill\)/,
+                /var\(--skeleton-color-fill-inverse\)/,
+                /--skeleton-animation-duration/,
+            ],
         },
         excludes: {
             js: [/displayName\s*=\s*["'](?:Button|Spinner|Space|Input|TypographyText)["']/],
-            css: [/--button-/, /--spinner-/, /--input-/, /--typography-/, /@font-face/],
+            css: [
+                /--button-/,
+                /--spinner-/,
+                /--input-(?!color-)/,
+                /--typography-(?!color-)/,
+                /@font-face/,
+            ],
             assets: [/\.woff2$/m],
         },
     },
@@ -127,7 +137,13 @@ export const importCases = [
         },
         excludes: {
             js: [/displayName\s*=\s*["'](?:Button|Spinner|Input|Select|TypographyText)["']/],
-            css: [/--button-/, /--input-/, /--select-/, /--typography-/, /@font-face/],
+            css: [
+                /--button-/,
+                /--input-(?!color-)/,
+                /--select-/,
+                /--typography-(?!color-)/,
+                /@font-face/,
+            ],
             assets: [/\.woff2$/m],
         },
     },
@@ -139,6 +155,7 @@ export const importCases = [
             css: [
                 /--status-color-sand-background/,
                 /--status-geometry-height-20/,
+                /var\(--status-color-positive-foreground\)/,
                 /text-overflow:\s*ellipsis/,
                 /@font-face/,
             ],
@@ -146,14 +163,21 @@ export const importCases = [
         },
         excludes: {
             js: [/displayName\s*=\s*["'](?:Button|Spinner|TypographyTitle|Tabs|Input)["']/],
-            css: [/--button-/, /--spinner-/, /--tabs-/, /--input-/],
+            css: [/--button-/, /--spinner-/, /--tabs-/, /--input-(?!color-)/],
         },
     },
     {
         component: 'Switch',
         rootImport: true,
         render: '<Switch defaultChecked aria-label="IMPORT_TEST_SWITCH" />',
-        includes: { js: [/IMPORT_TEST_SWITCH/], css: [/--switch-width/, /--switch-thumb-size/] },
+        includes: {
+            js: [/IMPORT_TEST_SWITCH/],
+            css: [
+                /var\(--action-color-selected-disabled\)/,
+                /--switch-width/,
+                /--switch-thumb-size/,
+            ],
+        },
         excludes: { css: [/--chips-/, /--button-/, /@font-face/] },
     },
     {
@@ -163,8 +187,8 @@ export const importCases = [
         includes: {
             js: [/IMPORT_TEST_TABS/, /Tabs accepts only Tab elements/, /TypographyText/],
             css: [
-                /--tabs-indicator-color/,
-                /--tabs-hover-indicator-color/,
+                /var\(--color-orange-700\)/,
+                /var\(--color-neutral-700\)/,
                 /--typography-font-size-14/,
                 /@font-face/,
             ],
@@ -174,7 +198,7 @@ export const importCases = [
             js: [
                 /displayName\s*=\s*["'](?:Button|Spinner|Input|Textarea|Popover|Collapse|TypographyTitle)["']/,
             ],
-            css: [/--button-/, /--spinner-/, /--input-/],
+            css: [/--button-/, /--spinner-/, /--input-(?!color-)/],
         },
     },
     {
@@ -197,7 +221,7 @@ export const importCases = [
         render: '<Input label="IMPORT_TEST_INPUT" defaultValue="Value" clear />',
         includes: {
             js: [/IMPORT_TEST_INPUT/, /Очистить поле/, /M7\.5 9L2\.25 4\.125/],
-            css: [/--input-primary-background-color/, /--input-error-border-color/, /@font-face/],
+            css: [/var\(--color-neutral-0\)/, /var\(--border-color-negative\)/, /@font-face/],
             assets: [/inter-latin-wght-normal[^/\\]*\.woff2$/m],
         },
         excludes: {
@@ -212,7 +236,9 @@ export const importCases = [
             js: [/IMPORT_TEST_SELECT/, /Поиск по списку/, /availableSize/],
             css: [
                 /--select-options-gap/,
-                /--input-primary-background-color/,
+                /var\(--action-color-selected-active\)/,
+                /var\(--shadow-s\)/,
+                /var\(--color-neutral-0\)/,
                 /--popover-available-height/,
                 /text-overflow:\s*ellipsis/,
                 /@font-face/,
@@ -223,7 +249,7 @@ export const importCases = [
             js: [
                 /displayName\s*=\s*["'](?:Textarea|Modal|Collapse|Tabs|Status|TypographyTitle)["']/,
             ],
-            css: [/--modal-/, /--collapse-/, /--tabs-/, /--status-/, /--textarea-/],
+            css: [/--modal-/, /--collapse-/, /--tabs-/, /--status-(?!color-)/, /--textarea-/],
         },
     },
     {
@@ -231,7 +257,7 @@ export const importCases = [
         render: '<Textarea label="IMPORT_TEST_TEXTAREA" defaultValue="Value" clear autosize />',
         includes: {
             js: [/IMPORT_TEST_TEXTAREA/, /Очистить поле/, /M7\.5 9L2\.25 4\.125/],
-            css: [/--textarea-line-height/, /--input-primary-background-color/, /@font-face/],
+            css: [/--textarea-line-height/, /var\(--color-neutral-0\)/, /@font-face/],
             assets: [/inter-latin-wght-normal[^/\\]*\.woff2$/m],
         },
         excludes: {
@@ -244,7 +270,13 @@ export const importCases = [
         render: '<Modal open aria-label="Import test">IMPORT_TEST_MODAL</Modal>',
         includes: {
             js: [/IMPORT_TEST_MODAL/, /showModal/],
-            css: [/--modal-background-color/, /::backdrop/, /--modal-padding/, /@font-face/],
+            css: [
+                /var\(--color-neutral-200\)/,
+                /::backdrop/,
+                /--modal-padding/,
+                /var\(--overlay-color-backdrop\)/,
+                /@font-face/,
+            ],
             assets: [/inter-latin-wght-normal[^/\\]*\.woff2$/m],
         },
         excludes: {
@@ -257,7 +289,12 @@ export const importCases = [
         render: '<Collapse defaultExpanded collapsedLabel="Details" showLeftChevron>IMPORT_TEST_COLLAPSE</Collapse>',
         includes: {
             js: [/IMPORT_TEST_COLLAPSE/, /M4\.5 6\.75L9 11\.25L13\.5 6\.75/, /TypographyText/],
-            css: [/--collapse-color/, /grid-template-rows/, /prefers-reduced-motion/, /@font-face/],
+            css: [
+                /var\(--typography-color-primary\)/,
+                /grid-template-rows/,
+                /prefers-reduced-motion/,
+                /@font-face/,
+            ],
             assets: [/inter-latin-wght-normal[^/\\]*\.woff2$/m],
         },
         excludes: {
@@ -273,8 +310,8 @@ export const importCases = [
             css: [
                 /--popover-z-index/,
                 /--popover-available-height/,
-                /--popover-shadow\s*:/,
-                /box-shadow\s*:\s*var\(--popover-shadow\)/,
+                /--shadow-m\s*:/,
+                /box-shadow\s*:\s*var\(--popover-shadow,\s*var\(--shadow-m\)\)/,
             ],
         },
         excludes: {
@@ -298,7 +335,9 @@ export const importCases = [
         includes: {
             js: [/IMPORT_TEST_BUTTON/, /conic-gradient/, /TypographyText/],
             css: [
-                /--button-primary-background-color/,
+                /var\(--action-color-primary\)/,
+                /var\(--action-color-accent\)/,
+                /\.koslibs-dark\s*\{/,
                 /--spinner-animation-duration/,
                 /--typography-font-size-18/,
                 /--font-primary\s*:\s*["']Inter["']/,
@@ -324,24 +363,37 @@ export const importCases = [
                 /--spinner-animation-duration/,
                 /--size-24\s*:\s*24px/,
                 /--size-4-neg\s*:\s*-4px/,
+                /--action-color-selected\s*:\s*var\(--color-gold-200\)/,
+                /\.koslibs-dark/,
                 /--border-radius-pill\s*:\s*99px/,
             ],
         },
         excludes: {
             js: [/displayName\s*=\s*["'](?:Button|TypographyText|TypographyTitle)["']/],
-            css: [/--button-/, /--typography-/, /--popover-/, /--font-primary/, /@font-face/],
+            css: [
+                /--button-/,
+                /--typography-(?!color-)/,
+                /--popover-/,
+                /--font-primary/,
+                /@font-face/,
+            ],
             assets: [/\.woff2$/m],
         },
     },
     {
         component: 'Typography',
-        render: '<><Typography.Text>IMPORT_TEST_TYPOGRAPHY</Typography.Text><Typography.Title tag="h2">Heading</Typography.Title></>',
+        render: '<><Typography.Text color="link" interactive>IMPORT_TEST_TYPOGRAPHY</Typography.Text><Typography.Title tag="h2" color="tertiary" inverse>Heading</Typography.Title></>',
         includes: {
             js: [/IMPORT_TEST_TYPOGRAPHY/, /TypographyText/, /TypographyTitle/],
             css: [
                 /--typography-font-size-13/,
                 /--typography-font-size-28/,
                 /--typography-bold-font-weight/,
+                /\.koslibs-light\b/,
+                /\.koslibs-dark\b/,
+                /var\(--typography-color-link-hover\)/,
+                /var\(--typography-color-link-active\)/,
+                /var\(--typography-color-tertiary-inverse\)/,
                 /--font-primary\s*:\s*["']Inter["']/,
                 /@font-face/,
             ],
@@ -352,7 +404,12 @@ export const importCases = [
         },
         excludes: {
             js: [/displayName\s*=\s*["'](?:Button|Spinner)["']/, /conic-gradient/],
-            css: [/--button-/, /--spinner-/, /--popover-/],
+            css: [
+                /--button-/,
+                /--spinner-/,
+                /--popover-/,
+                /--typography-(primary|inverse|secondary|positive|negative)-color\b/,
+            ],
         },
     },
 ];

@@ -258,9 +258,9 @@ function Documentation() {
             <Example
                 name="dark"
                 title="На тёмном фоне"
-                description="Переопределите --collapse-color и --collapse-hover-color на контейнере. Фон и цвет содержимого задаёт родитель. Проп colors не требуется."
+                description="Класс koslibs-dark на контейнере переключает цвета заголовка и стрелки. Фон задаёт контейнер."
             >
-                <div className={styles.dark}>
+                <div className={`koslibs-dark ${styles.dark}`}>
                     <Collapse
                         defaultExpanded
                         collapsedLabel="Показать подробности"
@@ -302,8 +302,8 @@ function Documentation() {
             </p>
             <p>
                 className и ref относятся к корню, expandedContentClassName — к внутреннему
-                содержимому. CSS-переменные --collapse-color, --collapse-hover-color и
-                --collapse-focus-color позволяют настроить цвета.
+                содержимому. Заголовок и стрелка используют --typography-color-primary и его
+                состояния hover и active. За фокус отвечает --border-color-focus.
             </p>
         </>
     );

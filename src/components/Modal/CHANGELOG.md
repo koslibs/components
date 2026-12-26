@@ -1,5 +1,11 @@
 # Modal
 
+## 3.0.0
+
+### Изменено
+
+- Диалог использует `--color-neutral-200`, `--typography-color-primary` и `--shadow-m`. Цвет подложки задаёт `--overlay-color-backdrop` с непрозрачностью 70% в Light и 60% в Dark.
+
 ## 1.13.0
 
 - Блокировка прокрутки вынесена в общую утилиту src/utils/lock-scroll.ts,

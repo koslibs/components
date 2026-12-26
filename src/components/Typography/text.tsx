@@ -1,6 +1,22 @@
 import { createElement, forwardRef } from 'react';
 
-import { getClassName, type TextElement, type TextProps } from './shared';
+import { getClassName, type BaseProps } from './shared';
+
+export type TextProps = BaseProps & {
+    /**
+     * Размер шрифта в пикселях.
+     * @default 13
+     */
+    size?: 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 18 | 20;
+
+    /**
+     * HTML-тег, определяющий семантику текста.
+     * @default span
+     */
+    tag?: 'span' | 'p' | 'div' | 'li';
+};
+
+type TextElement = HTMLSpanElement | HTMLParagraphElement | HTMLDivElement | HTMLLIElement;
 
 export const TypographyText = forwardRef<TextElement, TextProps>(
     (
@@ -8,7 +24,9 @@ export const TypographyText = forwardRef<TextElement, TextProps>(
             size = 13,
             tag = 'span',
             weight = 'regular',
-            color = 'inherit',
+            color,
+            inverse,
+            interactive,
             caps = false,
             monospaceNumbers = false,
             rowLimit,
@@ -28,6 +46,8 @@ export const TypographyText = forwardRef<TextElement, TextProps>(
                     size,
                     weight,
                     color,
+                    inverse,
+                    interactive,
                     caps,
                     monospaceNumbers,
                     rowLimit,

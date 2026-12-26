@@ -1,25 +1,179 @@
-@import './vars.css';
-
 .inherit {
     color: inherit;
 }
 
 .primary {
-    color: var(--typography-primary-color);
+    color: var(--typography-color-primary);
+}
+
+.primary.interactive:hover {
+    color: var(--typography-color-primary-hover);
+}
+
+.primary.interactive:active {
+    color: var(--typography-color-primary-active);
+}
+
+.primary-inverse {
+    color: var(--typography-color-primary-inverse);
+}
+
+.primary-inverse.interactive:hover {
+    color: var(--typography-color-primary-inverse-hover);
+}
+
+.primary-inverse.interactive:active {
+    color: var(--typography-color-primary-inverse-active);
 }
 
 .secondary {
-    color: var(--typography-secondary-color);
+    color: var(--typography-color-secondary);
 }
 
-.inverse {
-    color: var(--typography-inverse-color);
+.secondary.interactive:hover {
+    color: var(--typography-color-secondary-hover);
+}
+
+.secondary.interactive:active {
+    color: var(--typography-color-secondary-active);
+}
+
+.secondary-inverse {
+    color: var(--typography-color-secondary-inverse);
+}
+
+.secondary-inverse.interactive:hover {
+    color: var(--typography-color-secondary-inverse-hover);
+}
+
+.secondary-inverse.interactive:active {
+    color: var(--typography-color-secondary-inverse-active);
+}
+
+.tertiary {
+    color: var(--typography-color-tertiary);
+}
+
+.tertiary.interactive:hover {
+    color: var(--typography-color-tertiary-hover);
+}
+
+.tertiary.interactive:active {
+    color: var(--typography-color-tertiary-active);
+}
+
+.tertiary-inverse {
+    color: var(--typography-color-tertiary-inverse);
+}
+
+.tertiary-inverse.interactive:hover {
+    color: var(--typography-color-tertiary-inverse-hover);
+}
+
+.tertiary-inverse.interactive:active {
+    color: var(--typography-color-tertiary-inverse-active);
+}
+
+.link {
+    color: var(--typography-color-link);
+}
+
+.link.interactive:hover {
+    color: var(--typography-color-link-hover);
+}
+
+.link.interactive:active {
+    color: var(--typography-color-link-active);
+}
+
+.link-inverse {
+    color: var(--typography-color-link-inverse);
+}
+
+.link-inverse.interactive:hover {
+    color: var(--typography-color-link-inverse-hover);
+}
+
+.link-inverse.interactive:active {
+    color: var(--typography-color-link-inverse-active);
 }
 
 .positive {
-    color: var(--typography-positive-color);
+    color: var(--typography-color-positive);
+}
+
+.positive.interactive:hover {
+    color: var(--typography-color-positive-hover);
+}
+
+.positive.interactive:active {
+    color: var(--typography-color-positive-active);
+}
+
+.positive-inverse {
+    color: var(--typography-color-positive-inverse);
+}
+
+.positive-inverse.interactive:hover {
+    color: var(--typography-color-positive-inverse-hover);
+}
+
+.positive-inverse.interactive:active {
+    color: var(--typography-color-positive-inverse-active);
 }
 
 .negative {
-    color: var(--typography-negative-color);
+    color: var(--typography-color-negative);
+}
+
+.negative.interactive:hover {
+    color: var(--typography-color-negative-hover);
+}
+
+.negative.interactive:active {
+    color: var(--typography-color-negative-active);
+}
+
+.negative-inverse {
+    color: var(--typography-color-negative-inverse);
+}
+
+.negative-inverse.interactive:hover {
+    color: var(--typography-color-negative-inverse-hover);
+}
+
+.negative-inverse.interactive:active {
+    color: var(--typography-color-negative-inverse-active);
+}
+
+.attention {
+    color: var(--typography-color-attention);
+}
+
+.attention.interactive:hover {
+    color: var(--typography-color-attention-hover);
+}
+
+.attention.interactive:active {
+    color: var(--typography-color-attention-active);
+}
+
+.attention-inverse {
+    color: var(--typography-color-attention-inverse);
+}
+
+.attention-inverse.interactive:hover {
+    color: var(--typography-color-attention-inverse-hover);
+}
+
+.attention-inverse.interactive:active {
+    color: var(--typography-color-attention-inverse-active);
+}
+
+.disabled {
+    color: var(--typography-color-disabled);
+}
+
+.disabled-inverse {
+    color: var(--typography-color-disabled-inverse);
 }

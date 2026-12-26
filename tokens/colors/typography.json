@@ -1,0 +1,178 @@
+{
+    "typography-color-primary": {
+        "light": { "value": "{color-neutral-1200}" },
+        "dark": { "value": "{color-neutral-1200}" }
+    },
+    "typography-color-primary-hover": {
+        "light": { "value": "#34312C" },
+        "dark": { "value": "#D9CFC0" }
+    },
+    "typography-color-primary-active": {
+        "light": { "value": "#4A463F" },
+        "dark": { "value": "{color-neutral-900}" }
+    },
+    "typography-color-secondary": {
+        "light": { "value": "{color-neutral-900}" },
+        "dark": { "value": "{color-neutral-900}" }
+    },
+    "typography-color-secondary-hover": {
+        "light": { "value": "#4A463F" },
+        "dark": { "value": "#D9CFC0" }
+    },
+    "typography-color-secondary-active": {
+        "light": { "value": "{color-neutral-1200}" },
+        "dark": { "value": "{color-neutral-1200}" }
+    },
+    "typography-color-tertiary": {
+        "light": { "value": "{color-neutral-800}" },
+        "dark": { "value": "#A89C89" }
+    },
+    "typography-color-tertiary-hover": {
+        "light": { "value": "#7C6D5B" },
+        "dark": { "value": "#B7AB97" }
+    },
+    "typography-color-tertiary-active": {
+        "light": { "value": "{color-neutral-900}" },
+        "dark": { "value": "{color-neutral-900}" }
+    },
+    "typography-color-disabled": {
+        "light": { "value": "#858981" },
+        "dark": { "value": "{color-neutral-800}" }
+    },
+    "typography-color-link": {
+        "light": { "value": "#0B6B60" },
+        "dark": { "value": "#78CFC1" }
+    },
+    "typography-color-link-hover": {
+        "light": { "value": "#09574F" },
+        "dark": { "value": "#87DDCF" }
+    },
+    "typography-color-link-active": {
+        "light": { "value": "#06443D" },
+        "dark": { "value": "#ACECE2" }
+    },
+    "typography-color-positive": {
+        "light": { "value": "#4CAF50" },
+        "dark": { "value": "#76CF7B" }
+    },
+    "typography-color-positive-hover": {
+        "light": { "value": "#32943F" },
+        "dark": { "value": "#91DF95" }
+    },
+    "typography-color-positive-active": {
+        "light": { "value": "#08752A" },
+        "dark": { "value": "#AFEAB2" }
+    },
+    "typography-color-negative": {
+        "light": { "value": "#EF5350" },
+        "dark": { "value": "#FF8985" }
+    },
+    "typography-color-negative-hover": {
+        "light": { "value": "#D93025" },
+        "dark": { "value": "#FFA29D" }
+    },
+    "typography-color-negative-active": {
+        "light": { "value": "#B42318" },
+        "dark": { "value": "#FFBDB8" }
+    },
+    "typography-color-attention": {
+        "light": { "value": "#9A4600" },
+        "dark": { "value": "#FFB76A" }
+    },
+    "typography-color-attention-hover": {
+        "light": { "value": "#803A00" },
+        "dark": { "value": "#FFCA90" }
+    },
+    "typography-color-attention-active": {
+        "light": { "value": "#663000" },
+        "dark": { "value": "#FFDEB5" }
+    },
+    "typography-color-primary-inverse": {
+        "light": { "value": "{color-neutral-200}" },
+        "dark": { "value": "{color-neutral-200}" }
+    },
+    "typography-color-primary-inverse-hover": {
+        "light": { "value": "{color-neutral-600}" },
+        "dark": { "value": "{color-neutral-100}" }
+    },
+    "typography-color-primary-inverse-active": {
+        "light": { "value": "{color-neutral-700}" },
+        "dark": { "value": "{color-neutral-600}" }
+    },
+    "typography-color-secondary-inverse": {
+        "light": { "value": "{color-neutral-700}" },
+        "dark": { "value": "{color-neutral-600}" }
+    },
+    "typography-color-secondary-inverse-hover": {
+        "light": { "value": "{color-neutral-600}" },
+        "dark": { "value": "{color-neutral-100}" }
+    },
+    "typography-color-secondary-inverse-active": {
+        "light": { "value": "{color-neutral-200}" },
+        "dark": { "value": "{color-neutral-200}" }
+    },
+    "typography-color-tertiary-inverse": {
+        "light": { "value": "#A89C89" },
+        "dark": { "value": "#70665A" }
+    },
+    "typography-color-tertiary-inverse-hover": {
+        "light": { "value": "#B7AB97" },
+        "dark": { "value": "#61584F" }
+    },
+    "typography-color-tertiary-inverse-active": {
+        "light": { "value": "{color-neutral-700}" },
+        "dark": { "value": "{color-neutral-600}" }
+    },
+    "typography-color-disabled-inverse": {
+        "light": { "value": "#858981" },
+        "dark": { "value": "{color-neutral-800}" }
+    },
+    "typography-color-link-inverse": {
+        "light": { "value": "#65CDBE" },
+        "dark": { "value": "#0B6B60" }
+    },
+    "typography-color-link-inverse-hover": {
+        "light": { "value": "#87DDCF" },
+        "dark": { "value": "#09574F" }
+    },
+    "typography-color-link-inverse-active": {
+        "light": { "value": "#ACECE2" },
+        "dark": { "value": "#06443D" }
+    },
+    "typography-color-positive-inverse": {
+        "light": { "value": "#76CF7B" },
+        "dark": { "value": "#08752A" }
+    },
+    "typography-color-positive-inverse-hover": {
+        "light": { "value": "#91DF95" },
+        "dark": { "value": "#075E23" }
+    },
+    "typography-color-positive-inverse-active": {
+        "light": { "value": "#AFEAB2" },
+        "dark": { "value": "#05491B" }
+    },
+    "typography-color-negative-inverse": {
+        "light": { "value": "#FF8985" },
+        "dark": { "value": "#B42318" }
+    },
+    "typography-color-negative-inverse-hover": {
+        "light": { "value": "#FFA29D" },
+        "dark": { "value": "#961D14" }
+    },
+    "typography-color-negative-inverse-active": {
+        "light": { "value": "#FFBDB8" },
+        "dark": { "value": "#78170F" }
+    },
+    "typography-color-attention-inverse": {
+        "light": { "value": "#FFB76A" },
+        "dark": { "value": "#9A4600" }
+    },
+    "typography-color-attention-inverse-hover": {
+        "light": { "value": "#FFCA90" },
+        "dark": { "value": "#803A00" }
+    },
+    "typography-color-attention-inverse-active": {
+        "light": { "value": "#FFDEB5" },
+        "dark": { "value": "#663000" }
+    }
+}

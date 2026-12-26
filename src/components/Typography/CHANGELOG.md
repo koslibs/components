@@ -1,5 +1,31 @@
 # Typography
 
+## 3.0.0
+
+### Добавлено
+
+- У `TypographyText` и `TypographyTitle` появились четыре роли цвета — `tertiary`,
+  `link`, `attention` и `disabled`.
+- Флаг `inverse` выбирает контрастный вариант цвета в текущей теме.
+  Флаг `interactive` меняет цвет текста при наведении и нажатии.
+  По умолчанию оба флага выключены. У `disabled` есть только состояние покоя.
+- В Storybook добавлены примеры Light и Dark и переключатели `inverse` и `interactive`.
+  Playground наследует тему из панели Storybook. В Controls можно задать тему отдельно для примера.
+
+### Изменено
+
+- Все восемь ролей используют общие токены Typography. Тему определяет ближайший
+  контейнер с классом `koslibs-light` или `koslibs-dark`.
+  По умолчанию текст наследует цвет родителя. Оба флага не влияют на `inherit`.
+
+### Удалено
+
+- Вместо `color="inverse"` используйте `color="primary" inverse`.
+- Старые CSS-переменные удалены без алиасов. Для `primary`, `secondary`,
+  `positive` и `negative` замените `--typography-{role}-color` на
+  `--typography-color-{role}`. Вместо `--typography-inverse-color` используйте
+  `--typography-color-primary-inverse`.
+
 ## 1.7.0
 
 - В TypographyText добавлен размер 18 px для текста больших кнопок.

@@ -1,6 +1,3 @@
-@import '../../styles/theme.css';
-@import './vars.css';
-
 .component {
     box-sizing: border-box;
     position: relative;
@@ -224,8 +221,6 @@
 }
 
 .hint {
-    color: var(--button-hint-color);
-
     display: block;
 }
 

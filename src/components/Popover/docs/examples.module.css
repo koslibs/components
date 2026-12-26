@@ -1,5 +1,3 @@
-@import '../../../styles/theme.css';
-
 .playground {
     padding: var(--size-24);
 }
@@ -44,8 +42,8 @@
 .item {
     padding: var(--size-12);
     border-radius: var(--border-radius-8);
-    background: #e3d2b4;
-    color: #1c1a18;
+    background: var(--color-neutral-400);
+    color: var(--typography-color-primary);
 }
 
 .clip {
@@ -55,7 +53,7 @@
     width: 220px;
     height: 72px;
     overflow: hidden;
-    border: 1px dashed #858981;
+    border: 1px dashed var(--border-color-strong);
     border-radius: var(--border-radius-8);
 }
 .surface {
@@ -68,8 +66,8 @@
     padding: var(--size-12);
     border: 1px solid transparent;
     border-radius: var(--border-radius-8);
-    background-color: #f5f3ec;
-    color: #1c1a18;
+    background-color: var(--typography-color-primary-inverse);
+    color: var(--typography-color-primary);
     font-family: var(--font-primary);
     overflow: auto;
     overflow-wrap: anywhere;
@@ -77,6 +75,6 @@
 }
 
 .inverted {
-    background-color: #212512;
-    color: #f5f3ec;
+    background-color: var(--color-neutral-1200);
+    color: var(--typography-color-primary-inverse);
 }

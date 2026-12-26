@@ -5,7 +5,7 @@
     &::-webkit-scrollbar {
         width: var(--size-6);
         height: var(--size-6);
-        background: transparent;
+        background: var(--color-neutral-transparent);
     }
 
     &::-webkit-scrollbar-button {
@@ -17,18 +17,26 @@
     &::-webkit-scrollbar-track,
     &::-webkit-scrollbar-track-piece,
     &::-webkit-scrollbar-corner {
-        background: transparent;
+        background: var(--color-neutral-transparent);
     }
 
     &::-webkit-scrollbar-thumb {
         border-radius: var(--border-radius-pill);
-        background: var(--sidepanel-scrollbar-color);
+        background: var(--color-neutral-700);
+
+        &:hover {
+            background: var(--color-neutral-800);
+        }
+
+        &:active {
+            background: var(--color-neutral-900);
+        }
     }
 }
 
 @supports not selector(::-webkit-scrollbar) {
     .scrollbar {
         scrollbar-width: thin;
-        scrollbar-color: var(--sidepanel-scrollbar-color) transparent;
+        scrollbar-color: var(--color-neutral-700) var(--color-neutral-transparent);
     }
 }

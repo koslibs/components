@@ -1,6 +1,7 @@
 import { Controls, Description, Primary, Unstyled } from '@koslibs/builder/storybook/blocks';
 
 import { ComponentDocs } from '../../../docs/component-docs';
+import scrollbarStyles from '../../../styles/scrollbar.module.css?raw';
 import inputStyles from '../../Input/index.module.css?raw';
 import inputVariables from '../../Input/vars.css?raw';
 import popoverStyles from '../../Popover/index.module.css?raw';
@@ -174,8 +175,9 @@ function Documentation() {
                 при закрытии. Выбранные строки вне результатов сохраняются. Между строками — 4 px;
                 их высота — 40 px. Прокручивается только область вариантов до 240 px, поиск остаётся
                 сверху. Popover совпадает с шириной поля, отстоит на 8 px и переворачивается вверх
-                при нехватке места. Поиск и hover строки используют фон #F5F3EC, выбранная строка —
-                #E0DBCE и отметку. При наведении выбранная строка сохраняет свой фон.
+                при нехватке места. Поле поиска использует --color-neutral-200. При наведении и
+                нажатии строка получает цвета highlight. Уже выбранная строка использует состояния
+                selected и сохраняет отметку.
             </p>
             <p>
                 Enter или Space открывают поле, стрелки перемещают выделение с пропуском disabled,
@@ -279,6 +281,7 @@ export function SelectDocs() {
             documentation={<Documentation />}
             changelog={changelog}
             cssSources={[
+                { name: 'styles/scrollbar.module.css', content: scrollbarStyles },
                 { name: 'Select/index.module.css', content: componentStyles },
                 { name: 'Select/vars.css', content: variables },
                 { name: 'Input/index.module.css', content: inputStyles },

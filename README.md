@@ -38,9 +38,83 @@ import '@koslibs/components/theme.css';
 Файлы своего шрифта подключите в приложении. Тема задаёт только переменную и
 `@font-face`; она не изменяет шрифт `body` или элементов, которые её не используют.
 
+## Цвета Light и Dark
+
+Для цветов достаточно одного импорта. Если приложение уже подключает
+`variables.css` или `theme.css`, все цветовые переменные доступны.
+
+```ts
+import '@koslibs/components/colors.css';
+import { colorVar, getColor, type ColorToken } from '@koslibs/components/tokens';
+
+const series: ColorToken = 'chart-color-primary';
+const line = colorVar(series); // var(--chart-color-primary)
+
+document.documentElement.classList.toggle('koslibs-dark', true);
+const color = getColor(series); // Текущее значение для ECharts или Canvas
+```
+
+По умолчанию действует Light. Класс `koslibs-dark` включает Dark на документе
+или контейнере. Класс `koslibs-light` возвращает Light внутри тёмной области.
+Компоненты переключают цвета и тени без повторного рендера. Для всего приложения
+задавайте тему на `document.documentElement`. Тогда её наследуют и всплывающие
+элементы, смонтированные в `body`. Для локальной темы передайте `getPortalContainer`
+с контейнером внутри этой области.
+
+В Storybook переключатель Light/Dark меняет тему примеров. Во вкладке
+«Разработчику» показаны переменные компонента для обеих тем.
+
+### Переход с локальных цветов
+
+Вместо прежних переменных компонентов используйте общие токены. Состояния
+`hover` и `active` получают соответствующие суффиксы.
+
+| Прежняя переменная | Новый токен |
+| --- | --- |
+| `--button-primary-background-color` | `--action-color-primary` |
+| `--chips-selected-background` | `--action-color-selected` |
+| `--input-error-message-color` | `--input-color-negative` |
+| `--select-option-selected-color` | `--action-color-selected` |
+| `--tabs-indicator-color` | `--color-orange-700` |
+| `--modal-backdrop-color` | `--overlay-color-backdrop` |
+| `--skeleton-background-color` | `--skeleton-color-fill` |
+| `--spinner-default-color` | `--color-neutral-1200` |
+
+Для изменения цвета только одного компонента переопределите токен на этом
+компоненте или его ближайшем контейнере.
+
+```css
+.summary {
+    color: var(--typography-color-primary);
+    background-color: var(--color-neutral-0);
+    border: 1px solid var(--border-color-subtle);
+}
+```
+
+В браузере `getColor(series, element)` читает значение у конкретного элемента
+с учётом его темы и переопределений. Для графика передайте его контейнер
+и заново прочитайте цвета после переключения темы. Формат строки зависит от CSS.
+Без элемента функция читает корень документа. При отсутствии DOM или переменной
+она выбрасывает ошибку. Для серверного рендеринга подходит `colorVar`.
+
+### Изменение палитры
+
+Исходники находятся в `tokens/colors/*.json`. Для каждого имени укажите
+`light` и `dark`, даже при совпадающих значениях. В `value` допустимы
+`#RRGGBB`, `transparent` и ссылка вида `{color-gold-200}`. Опциональная
+`opacity` от 0 до 1 задаётся один раз для непрозрачного цвета.
+
+- `npm run tokens:generate` обновляет `src/styles/colors.css` и `src/tokens/colors.ts`.
+- `npm run tokens:watch` отслеживает изменения JSON в отдельном терминале.
+- `npm run tokens:check` проверяет схему, ссылки в обеих темах и соответствие файлов исходникам.
+- `npm run test:tokens` дополнительно проверяет генератор и функции чтения цветов.
+
+Храните оба сгенерированных файла вместе с JSON. Сборка, проверка типов
+и запуск Storybook выполняют генерацию автоматически.
+
 ## Глобальные переменные
 
-Отступы и скругления доступны отдельным импортом без шрифтов:
+Цвета, отступы и скругления доступны отдельным импортом без шрифтов.
 
 ```tsx
 import '@koslibs/components/variables.css';

@@ -1,0 +1,14 @@
+{
+    "color-orange-500": {
+        "light": { "value": "#FF6B0A" },
+        "dark": { "value": "#F47A34" }
+    },
+    "color-orange-600": {
+        "light": { "value": "#F05F00" },
+        "dark": { "value": "#F48B4B" }
+    },
+    "color-orange-700": {
+        "light": { "value": "#D95300" },
+        "dark": { "value": "#F49C62" }
+    }
+}

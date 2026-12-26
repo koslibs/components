@@ -1,4 +1,3 @@
-@import '../../styles/theme.css';
 @import './vars.css';
 
 .component {
@@ -7,7 +6,7 @@
     margin: 0;
     padding: 0;
     border: 0;
-    color: var(--chips-color);
+    color: var(--typography-color-primary);
     font-family: var(--font-primary);
 }
 
@@ -37,14 +36,22 @@
 }
 
 .chip {
+    --chip-hover: var(--action-color-highlight-hover);
+    --chip-active: var(--action-color-highlight-active);
+    --chip-selected: var(--action-color-selected);
+    --chip-selected-hover: var(--action-color-selected-hover);
+    --chip-selected-active: var(--action-color-selected-active);
+    --chip-selected-disabled: var(--action-color-selected-disabled);
+    --chip-selected-text: var(--koslibs-on-gold);
+
     box-sizing: border-box;
     display: block;
     min-width: 0;
     min-height: var(--chips-height);
     padding: var(--chips-padding-y) var(--chips-padding-x);
     border-radius: var(--chips-radius);
-    background: var(--chips-background);
-    color: var(--chips-color);
+    background: var(--color-neutral-transparent);
+    color: var(--typography-color-primary);
     line-height: 20px;
     text-align: center;
     overflow-wrap: anywhere;
@@ -54,10 +61,13 @@
 }
 
 .secondary {
-    --chips-selected-background: var(--chips-secondary-selected-background);
-    --chips-selected-hover-background: var(--chips-secondary-selected-hover-background);
-    --chips-selected-active-background: var(--chips-secondary-selected-active-background);
-    --chips-disabled-selected-background: var(--chips-secondary-disabled-selected-background);
+    --chip-hover: var(--action-color-transparent-hover);
+    --chip-active: var(--action-color-transparent-active);
+    --chip-selected: var(--action-color-secondary);
+    --chip-selected-hover: var(--action-color-secondary-hover);
+    --chip-selected-active: var(--action-color-secondary-active);
+    --chip-selected-disabled: color-mix(in srgb, var(--action-color-secondary) 50%, transparent);
+    --chip-selected-text: var(--typography-color-primary);
 }
 
 .date {
@@ -68,34 +78,35 @@
 
 .input:checked + .chip,
 .date.selected {
-    background: var(--chips-selected-background);
+    background: var(--chip-selected);
+    color: var(--chip-selected-text);
 }
 
 @media (hover: hover) {
     .input:not(:disabled):hover + .chip,
     .date:not(:disabled):hover {
-        background: var(--chips-hover-background);
+        background: var(--chip-hover);
     }
 
     .input:not(:disabled):checked:hover + .chip,
     .date.selected:not(:disabled):hover {
-        background: var(--chips-selected-hover-background);
+        background: var(--chip-selected-hover);
     }
 }
 
 .input:not(:disabled):active + .chip,
 .date:not(:disabled):active {
-    background: var(--chips-active-background);
+    background: var(--chip-active);
 }
 
 .input:not(:disabled):checked:active + .chip,
 .date.selected:not(:disabled):active {
-    background: var(--chips-selected-active-background);
+    background: var(--chip-selected-active);
 }
 
 .input:focus-visible + .chip,
 .date:focus-visible {
-    outline: 2px solid var(--chips-focus-color);
+    outline: 2px solid var(--border-color-focus);
     outline-offset: 2px;
 }
 
@@ -106,13 +117,13 @@
 
 .input:disabled + .chip,
 .date:disabled {
-    background: var(--chips-disabled-background);
-    color: var(--chips-disabled-color);
+    background: var(--action-color-disabled);
+    color: var(--typography-color-disabled);
 }
 
 .input:disabled:checked + .chip,
 .date.selected:disabled {
-    background: var(--chips-disabled-selected-background);
+    background: var(--chip-selected-disabled);
 }
 
 @media (prefers-reduced-motion: reduce) {

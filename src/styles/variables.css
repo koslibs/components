@@ -1,4 +1,23 @@
+@import './colors.css';
+@import './effects.css';
+
 @layer koslibs {
+    /* Gold stays light in both themes. Rebind the foreground at every theme boundary. */
+    :root,
+    .koslibs-light {
+        --koslibs-on-gold: var(--typography-color-primary);
+        --koslibs-on-gold-muted: var(--typography-color-secondary);
+        --koslibs-on-primary: var(--typography-color-primary-inverse);
+        --koslibs-on-gold-thumb: var(--color-neutral-1200);
+    }
+
+    .koslibs-dark {
+        --koslibs-on-gold: var(--typography-color-primary-inverse);
+        --koslibs-on-gold-muted: var(--typography-color-secondary-inverse);
+        --koslibs-on-primary: var(--typography-color-primary);
+        --koslibs-on-gold-thumb: var(--color-neutral-200);
+    }
+
     :root {
         --size-0: 0;
         --size-2: 2px;

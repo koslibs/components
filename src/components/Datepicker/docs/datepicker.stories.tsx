@@ -85,6 +85,8 @@ const meta = {
         view: 'primary',
         size: 40,
         clear: true,
+        disabled: false,
+        readOnly: false,
         dataTestId: 'datepicker',
     },
     argTypes: {
@@ -94,6 +96,8 @@ const meta = {
         labelView: { control: 'select', options: ['outer', 'inner'] },
         value: { control: 'object' },
         hasOutline: { control: 'boolean' },
+        disabled: { control: 'boolean' },
+        readOnly: { control: 'boolean' },
     },
     render: (args) => <PlaygroundExample {...args} />,
 } satisfies Meta<typeof Datepicker>;

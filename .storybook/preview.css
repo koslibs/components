@@ -1,0 +1,12 @@
+body.sb-show-main,
+.sbdocs .docs-story,
+.sbdocs .sb-story,
+.sbdocs div[class='sb-unstyled'] {
+    background-color: var(--color-neutral-200);
+    color: var(--typography-color-primary);
+}
+
+.sbdocs div[class='sb-unstyled'] {
+    padding: var(--size-16);
+    border-radius: var(--border-radius-8);
+}

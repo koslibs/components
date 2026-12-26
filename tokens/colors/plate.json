@@ -1,0 +1,62 @@
+{
+    "plate-color-positive-background": {
+        "light": { "value": "{status-color-positive-background}" },
+        "dark": { "value": "{status-color-positive-background}" }
+    },
+    "plate-color-positive-accent": {
+        "light": { "value": "{status-color-positive-foreground}" },
+        "dark": { "value": "{status-color-positive-foreground}" }
+    },
+    "plate-color-negative-background": {
+        "light": { "value": "{status-color-negative-background}" },
+        "dark": { "value": "{status-color-negative-background}" }
+    },
+    "plate-color-negative-accent": {
+        "light": { "value": "{status-color-negative-foreground}" },
+        "dark": { "value": "{status-color-negative-foreground}" }
+    },
+    "plate-color-attention-background": {
+        "light": { "value": "{status-color-attention-background}" },
+        "dark": { "value": "{status-color-attention-background}" }
+    },
+    "plate-color-attention-accent": {
+        "light": { "value": "{status-color-attention-foreground}" },
+        "dark": { "value": "{status-color-attention-foreground}" }
+    },
+    "plate-color-common-background": {
+        "light": { "value": "{color-neutral-400}" },
+        "dark": { "value": "{color-neutral-600}" }
+    },
+    "plate-color-common-accent": {
+        "light": { "value": "{color-neutral-900}" },
+        "dark": { "value": "{color-neutral-900}" }
+    },
+    "plate-color-custom-background": {
+        "light": { "value": "{status-color-info-background}" },
+        "dark": { "value": "{status-color-info-background}" }
+    },
+    "plate-color-custom-accent": {
+        "light": { "value": "{status-color-info-foreground}" },
+        "dark": { "value": "{status-color-info-foreground}" }
+    },
+    "plate-color-text": {
+        "light": { "value": "{typography-color-primary}" },
+        "dark": { "value": "{typography-color-primary}" }
+    },
+    "plate-color-secondary-text": {
+        "light": { "value": "{typography-color-secondary}" },
+        "dark": { "value": "{typography-color-secondary}" }
+    },
+    "plate-color-control-hover": {
+        "light": { "value": "{action-color-transparent-hover}" },
+        "dark": { "value": "{action-color-transparent-hover}" }
+    },
+    "plate-color-control-active": {
+        "light": { "value": "{action-color-transparent-active}" },
+        "dark": { "value": "{action-color-transparent-active}" }
+    },
+    "plate-color-focus": {
+        "light": { "value": "{border-color-focus}" },
+        "dark": { "value": "{border-color-focus}" }
+    }
+}

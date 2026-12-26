@@ -7,8 +7,8 @@
     height: 40px;
     padding: var(--size-0) var(--size-12);
     border-radius: var(--border-radius-6);
-    background: #e0dbce;
-    color: #1c1a18;
+    background: var(--color-neutral-600);
+    color: var(--typography-color-primary);
 }
 
 .tall {
@@ -20,7 +20,7 @@
 .panel {
     padding: var(--size-16);
     border-radius: var(--border-radius-8);
-    background: #f5f3ec;
+    background: var(--color-neutral-200);
 }
 .scroll {
     overflow-x: auto;

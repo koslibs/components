@@ -4,6 +4,8 @@ import { createRoot, type Root } from 'react-dom/client';
 
 import { Skeleton } from '.';
 
+import styles from './index.module.css';
+
 let container: HTMLDivElement;
 let root: Root;
 
@@ -52,4 +54,19 @@ test('forwards layout, native attributes and ref', () => {
     expect(ref.current).toBe(element);
     expect(element.style.height).toBe('24px');
     expect(element.hasAttribute('animated')).toBe(false);
+});
+
+test('switches the fill without exposing inverse to the DOM or restarting animation', () => {
+    act(() => root.render(<Skeleton />));
+
+    const element = container.firstElementChild as HTMLDivElement;
+
+    expect(element.classList.contains(styles.inverse)).toBe(false);
+
+    act(() => root.render(<Skeleton inverse />));
+
+    expect(container.firstElementChild).toBe(element);
+    expect(element.classList.contains(styles.inverse)).toBe(true);
+    expect(element.classList.contains(styles.animated)).toBe(true);
+    expect(element.hasAttribute('inverse')).toBe(false);
 });

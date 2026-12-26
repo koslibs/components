@@ -1,0 +1,43 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Koslibs color tokens",
+    "type": "object",
+    "minProperties": 1,
+    "propertyNames": {
+        "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)+$"
+    },
+    "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["light", "dark"],
+        "properties": {
+            "description": {
+                "type": "string"
+            },
+            "light": {
+                "$ref": "#/definitions/color"
+            },
+            "dark": {
+                "$ref": "#/definitions/color"
+            }
+        }
+    },
+    "definitions": {
+        "color": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["value"],
+            "properties": {
+                "value": {
+                    "type": "string",
+                    "pattern": "^(#[a-fA-F0-9]{6}|transparent|\\{[a-z][a-z0-9]*(-[a-z0-9]+)+\\})$"
+                },
+                "opacity": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                }
+            }
+        }
+    }
+}

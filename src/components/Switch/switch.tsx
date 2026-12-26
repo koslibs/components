@@ -1,6 +1,8 @@
 import cn from 'classnames';
 import { forwardRef, type InputHTMLAttributes } from 'react';
 
+import '../../styles/variables.css';
+
 import styles from './index.module.css';
 
 export type SwitchProps = Omit<

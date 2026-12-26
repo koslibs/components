@@ -1,12 +1,10 @@
-@import '../../../styles/theme.css';
-
 .examples {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
     gap: var(--size-24);
     padding: var(--size-24);
     border-radius: var(--border-radius-12);
-    background: #e9e6de;
+    background: var(--color-neutral-400);
 }
 
 .example {

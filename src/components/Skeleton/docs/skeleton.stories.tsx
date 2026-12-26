@@ -20,11 +20,13 @@ const meta = {
     },
     args: {
         animated: true,
+        inverse: false,
         style: { width: '100%', height: 176 },
         dataTestId: 'skeleton',
     },
     argTypes: {
         animated: { control: 'boolean' },
+        inverse: { control: 'boolean', description: 'Заливка на контрастной поверхности.' },
         style: {
             control: 'object',
             description: 'Размеры и скругление блока. Например: { height: 176, borderRadius: 12 }.',

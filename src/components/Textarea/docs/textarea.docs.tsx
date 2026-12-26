@@ -2,6 +2,7 @@ import { Controls, Description, Primary, Unstyled } from '@koslibs/builder/story
 import { useState } from 'react';
 
 import { ComponentDocs } from '../../../docs/component-docs';
+import scrollbarStyles from '../../../styles/scrollbar.module.css?raw';
 import theme from '../../../styles/theme.css?raw';
 import { Button } from '../../Button';
 import inputVariables from '../../Input/vars.css?raw';
@@ -310,6 +311,7 @@ export function TextareaDocs() {
             documentation={<Documentation />}
             changelog={changelog}
             cssSources={[
+                { name: 'styles/scrollbar.module.css', content: scrollbarStyles },
                 { name: 'Textarea/index.module.css', content: textareaStyles },
                 { name: 'Textarea/vars.css', content: variables },
                 { name: 'Input/vars.css', content: inputVariables },

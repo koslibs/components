@@ -25,22 +25,30 @@ function collectTabs(children: ReactNode): TabProps[] {
     const ids = new Set<string>();
     const collect = (nodes: ReactNode) => {
         Children.forEach(nodes, (child) => {
-            if (child === null || child === undefined || typeof child === 'boolean') return;
-            if (isValidElement<{ children?: ReactNode }>(child) && child.type === Fragment) {
-                collect(child.props.children);
+            if (child === null || child === undefined || typeof child === 'boolean') {
                 return;
             }
+
+            if (isValidElement<{ children?: ReactNode }>(child) && child.type === Fragment) {
+                collect(child.props.children);
+
+                return;
+            }
+
             if (!isValidElement<TabProps>(child) || child.type !== Tab) {
                 throw new Error('Tabs accepts only Tab elements and Fragments.');
             }
+
             if (ids.has(child.props.id)) {
                 throw new Error(`Tabs requires unique Tab ids: "${child.props.id}" is duplicated.`);
             }
+
             ids.add(child.props.id);
             items.push(child.props);
         });
     };
     collect(children);
+
     return items;
 }
 
@@ -50,9 +58,14 @@ function resolveValue(
     previous: { items: readonly TabProps[]; value?: string }
 ) {
     const index = items.findIndex((item) => item.id === value);
-    if (index >= 0 && !items[index].disabled) return value;
+
+    if (index >= 0 && (!items[index].disabled || items.every((item) => item.disabled))) {
+        return value;
+    }
+
     if (index < 0) {
         const previousIndex = previous.items.findIndex((item) => item.id === value);
+
         if (previousIndex >= 0) {
             const neighbors = [
                 ...previous.items.slice(previousIndex + 1),
@@ -61,13 +74,19 @@ function resolveValue(
             const neighbor = neighbors.find((candidate) =>
                 items.some((item) => item.id === candidate.id && !item.disabled)
             );
-            if (neighbor) return neighbor.id;
+
+            if (neighbor) {
+                return neighbor.id;
+            }
         }
+
         if (items.some((item) => item.id === previous.value && !item.disabled)) {
             return previous.value;
         }
     }
+
     const start = Math.max(0, index);
+
     return (
         items.slice(start).find((item) => !item.disabled)?.id ??
         items
@@ -93,19 +112,25 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(
         ref
     ) => {
         const getDataTestId = useDataTestId(dataTestId);
-        const items = useMemo(() => collectTabs(children), [children]);
+
         const [internalValue, setInternalValue] = useState(defaultSelectedId);
-        const previousSelection = useRef<{ items: readonly TabProps[]; value?: string }>({ items });
+
+        const listRef = useRef<HTMLDivElement>(null);
+        const buttons = useRef(new Map<string, HTMLButtonElement>());
+        const previousSelection = useRef<{ items: readonly TabProps[]; value?: string }>({
+            items: [],
+        });
+
+        const items = useMemo(() => collectTabs(children), [children]);
+
         const selectedValue = resolveValue(
             items,
             selectedId ?? internalValue,
             previousSelection.current
         );
-        const listRef = useRef<HTMLDivElement>(null);
-        const buttons = useRef(new Map<string, HTMLButtonElement>());
-
         useLayoutEffect(() => {
             previousSelection.current = { items, value: selectedValue };
+
             if (selectedId === undefined && internalValue !== selectedValue) {
                 setInternalValue(selectedValue);
             }
@@ -120,12 +145,20 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(
         });
 
         const select = (id: string, event: Parameters<NonNullable<TabsProps['onChange']>>[0]) => {
-            if (id === selectedValue) return;
-            if (selectedId === undefined) setInternalValue(id);
+            if (id === selectedValue) {
+                return;
+            }
+
+            if (selectedId === undefined) {
+                setInternalValue(id);
+            }
+
             onChange?.(event, { selectedId: id });
         };
 
-        if (items.length === 0) return null;
+        if (items.length === 0) {
+            return null;
+        }
 
         return (
             <div
@@ -140,8 +173,11 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(
                         size,
                         dataTestId,
                         registerTab: (id, button) => {
-                            if (button) buttons.current.set(id, button);
-                            else buttons.current.delete(id);
+                            if (button) {
+                                buttons.current.set(id, button);
+                            } else {
+                                buttons.current.delete(id);
+                            }
                         },
                         selectTab: select,
                     }}

@@ -24,7 +24,6 @@ import { Space } from '@koslibs/components/Space';
 </Space>`;
 
 const customExample = `.placeholder {
-    --skeleton-background-color: #c4b9f6;
     width: 60%;
     height: 48px;
     border-radius: 12px;
@@ -35,9 +34,9 @@ function Documentation() {
         <>
             <Description />
             <p>
-                Skeleton рисует один пустой div. По умолчанию ширина 100%, радиус 8 px, фон #e0dbce.
-                Высоту задайте через className или style. Запросы и переключение состояний загрузки
-                остаются в приложении.
+                Skeleton рисует один пустой div. По умолчанию ширина 100%, радиус 8 px, фон
+                --skeleton-color-fill. Высоту задайте через className или style. Запросы и
+                переключение состояний загрузки остаются в приложении.
             </p>
             <Primary />
             <div className={styles.scroll}>
@@ -86,9 +85,9 @@ function Documentation() {
             </Unstyled>
             <h2>Размеры, скругление и фон</h2>
             <p>
-                width, height и border-radius задаются через CSS или style. Цвет поверхности
-                переопределяется переменной --skeleton-background-color на компоненте или его
-                предке. Фон окружающей области задаёт приложение.
+                width, height и border-radius задаются через CSS или style. На контрастной
+                поверхности передайте inverse. Такой заполнитель использует
+                --skeleton-color-fill-inverse. Фон задаёт приложение.
             </p>
             <Unstyled>
                 <Space size={16} fullWidth align="stretch" className={styles.examples}>
@@ -98,7 +97,7 @@ function Documentation() {
                         dataTestId="docs-skeleton-round"
                     />
                     <div className={styles.dark}>
-                        <Skeleton style={{ height: 48 }} dataTestId="docs-skeleton-dark" />
+                        <Skeleton inverse style={{ height: 48 }} dataTestId="docs-skeleton-dark" />
                     </div>
                 </Space>
             </Unstyled>

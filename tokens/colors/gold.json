@@ -1,0 +1,18 @@
+{
+    "color-gold-100": {
+        "light": { "value": "#FFF7E6" },
+        "dark": { "value": "#4B3B27" }
+    },
+    "color-gold-200": {
+        "light": { "value": "#FDDE9B" },
+        "dark": { "value": "#EBC383" }
+    },
+    "color-gold-300": {
+        "light": { "value": "#F4D38D" },
+        "dark": { "value": "#E2B570" }
+    },
+    "color-gold-400": {
+        "light": { "value": "#E9C479" },
+        "dark": { "value": "#D6A75F" }
+    }
+}

@@ -10,5 +10,5 @@
     min-width: 0;
     min-height: 0;
     max-height: var(--popover-available-height, none);
-    box-shadow: var(--popover-shadow);
+    box-shadow: var(--popover-shadow, var(--shadow-m));
 }

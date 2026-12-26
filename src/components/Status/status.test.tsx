@@ -102,3 +102,12 @@ test('renders independent decorative addons in order and removes them on update'
     element = render(<Status message="Ready" leftAddon={true} rightAddon={undefined} />);
     expect(element.children.length).toBe(1);
 });
+
+test('semantic roles use their own token pairs and do not leak to the element', () => {
+    for (const role of ['positive', 'negative', 'attention', 'info', 'neutral'] as const) {
+        const element = render(<Status message="Result" color={role} />);
+
+        expect(element.classList.contains(styles[role])).toBe(true);
+        expect(element.hasAttribute('color')).toBe(false);
+    }
+});

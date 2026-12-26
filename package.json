@@ -12,6 +12,11 @@
         },
         "./theme.css": "./dist/styles/theme.css",
         "./variables.css": "./dist/styles/variables.css",
+        "./colors.css": "./dist/styles/colors.css",
+        "./tokens": {
+            "types": "./dist/tokens/index.d.ts",
+            "import": "./dist/tokens/index.js"
+        },
         "./*": {
             "types": "./dist/components/*/index.d.ts",
             "import": "./dist/components/*/index.js"
@@ -41,20 +46,30 @@
         "access": "public"
     },
     "scripts": {
+        "tokens:generate": "node scripts/generate-colors.mjs",
+        "tokens:check": "node scripts/generate-colors.mjs --check",
+        "tokens:watch": "node scripts/generate-colors.mjs --watch",
+        "test:tokens": "npm run tokens:check && node --test tests/color-tokens.test.mjs",
+        "prestart": "npm run tokens:generate",
         "start": "koslibs-builder lib:start",
+        "prewatch": "npm run tokens:generate",
         "watch": "koslibs-builder lib:watch",
+        "prebuild": "npm run tokens:generate",
         "build": "koslibs-builder lib:build",
+        "pretypecheck": "npm run tokens:generate",
         "typecheck": "koslibs-builder lib:typecheck",
         "lint": "koslibs-lint lint",
         "lint:fix": "koslibs-lint lint:fix",
         "format": "koslibs-lint format",
         "format:check": "koslibs-lint format:check",
+        "prestorybook": "npm run tokens:generate",
         "storybook": "koslibs-builder storybook:start",
+        "prebuild-storybook": "npm run tokens:generate",
         "build-storybook": "koslibs-builder storybook:build",
-        "test": "npm run test:unit && npm run test:imports",
+        "test": "npm run test:tokens && npm run test:unit && npm run test:imports",
         "test:unit": "koslibs-builder lib:test",
         "test:imports": "node --test tests/component-imports.test.mjs",
-        "prepack": "koslibs-builder lib:build",
+        "prepack": "npm run build",
         "changeset": "koslibs-release add",
         "changeset:check": "koslibs-release check",
         "version-package": "koslibs-release version",
@@ -70,10 +85,12 @@
     "devDependencies": {
         "@koslibs/builder": "^4.0.0",
         "@koslibs/configs": "^3.1.0",
-        "@koslibs/icons": "1.6.0",
+        "@koslibs/icons": "1.10.0",
         "@types/node": "^24.19.0",
         "@types/react": "^18.3.18",
         "@types/react-dom": "^18.3.5",
+        "ajv": "8.20.0",
+        "jsonc-parser": "3.3.1",
         "react": "18.3.1",
         "react-dom": "18.3.1"
     },
@@ -85,5 +102,10 @@
     "dependencies": {
         "@popperjs/core": "2.11.8",
         "classnames": "2.5.1"
+    },
+    "overrides": {
+        "@koslibs/builder": {
+            "vite@8.3.5": "8.3.8"
+        }
     }
 }

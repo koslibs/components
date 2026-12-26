@@ -1,5 +1,12 @@
 # Button
 
+## 3.0.0
+
+### Изменено
+
+- Все шесть вариантов используют общие токены Action и Typography. `accent` теперь золотистый. Текст, иконки и Spinner наследуют цвет кнопки в Light и Dark. При загрузке сохраняется исходная заливка.
+- Вместо `--button-{view}-background-color` используйте `--action-color-{view}` для primary, secondary и accent.
+
 ## 1.13.0
 
 - У disabled-кнопок, включая состояние loading, установлен курсор `not-allowed`.

@@ -11,6 +11,12 @@ export type SkeletonProps = Omit<
     animated?: boolean;
 
     /**
+     * Заливка для контрастной поверхности.
+     * @default false
+     */
+    inverse?: boolean;
+
+    /**
      * Skeleton не содержит дочерних элементов.
      */
     children?: never;

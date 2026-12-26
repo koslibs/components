@@ -95,13 +95,22 @@ function ControlledExample() {
 function DynamicExample() {
     const [removed, setRemoved] = useState(false);
     const [disabled, setDisabled] = useState(false);
+
+    const handleToggleRemoved = () => {
+        setRemoved((current) => !current);
+    };
+
+    const handleToggleDisabled = () => {
+        setDisabled((current) => !current);
+    };
+
     return (
         <>
             <div className={styles.actions}>
-                <Button view="secondary" onClick={() => setRemoved((current) => !current)}>
+                <Button view="secondary" onClick={handleToggleRemoved}>
                     {removed ? 'Вернуть Archived' : 'Удалить Archived'}
                 </Button>
-                <Button view="secondary" onClick={() => setDisabled((current) => !current)}>
+                <Button view="secondary" onClick={handleToggleDisabled}>
                     {disabled ? 'Включить Active' : 'Отключить Active'}
                 </Button>
             </div>
@@ -117,16 +126,21 @@ function DynamicExample() {
 
 export function AllDisabledExample({ size = 40 }: Pick<TabsProps, 'size'>) {
     const [disabled, setDisabled] = useState(true);
+
+    const handleToggleDisabled = () => {
+        setDisabled((current) => !current);
+    };
+
     return (
         <>
-            <Tabs size={size} dataTestId="all-disabled-tabs">
+            <Tabs size={size} defaultSelectedId="archived" dataTestId="all-disabled-tabs">
                 <Tab id="active" title="Active" count={5} disabled />
                 <Tab id="archived" title="Archived" count={2} disabled={disabled} />
                 <Tab id="empty" title="Без сессий" count={0} disabled />
             </Tabs>
             <Button
                 view="secondary"
-                onClick={() => setDisabled((current) => !current)}
+                onClick={handleToggleDisabled}
                 dataTestId="toggle-disabled-tabs"
             >
                 {disabled ? 'Включить Archived' : 'Отключить Archived'}
@@ -160,9 +174,9 @@ function Documentation() {
             <Description />
             <h2>Playground</h2>
             <p>
-                Выбор в Controls синхронизируется с примером. При hover текст темнеет, снизу
-                появляется серый индикатор. При переключении оранжевая линия плавно перемещается к
-                новой вкладке и подстраивается под её ширину за 200 мс.
+                Выбор в Controls синхронизируется с примером. При наведении текст получает основной
+                цвет, снизу появляется серый индикатор. При переключении оранжевая линия плавно
+                перемещается к новой вкладке и подстраивается под её ширину за 200 мс.
             </p>
             <Primary />
             <h2>Использование</h2>
@@ -188,7 +202,7 @@ function Documentation() {
             <ArgTypes of={Tab} />
             <Example
                 title="Размеры и счётчики"
-                description="Высота ряда — 40 или 48 px. Счётчик необязательный: 0 виден и не блокирует вкладку. Неизвестные, отрицательные и дробные значения скрываются. Disabled не выбирается; отдельного pressed-состояния нет."
+                description="Высота ряда — 40 или 48 px. Счётчик необязательный: 0 виден и не блокирует вкладку. Неизвестные, отрицательные и дробные значения скрываются. При нажатии цвет линии меняется с neutral-700 на neutral-800. Переход на недоступную вкладку заблокирован."
             >
                 <Tabs dataTestId="size40-tabs">{profileTabs}</Tabs>
                 <Tabs size={48} dataTestId="size48-tabs">
@@ -215,7 +229,7 @@ function Documentation() {
             </Example>
             <Example
                 title="Все вкладки отключены"
-                description="Если все Tab имеют disabled, заголовки и счётчики остаются видимыми. Активной вкладки и оранжевого индикатора нет. После включения вкладки она выбирается по обычным правилам; автоматический выбор не вызывает onChange."
+                description="При блокировке всех вкладок линия остаётся под выбранной. Если выбора ещё не было, линия появится после включения вкладки. Автоматический выбор не вызывает onChange."
             >
                 <AllDisabledExample />
             </Example>

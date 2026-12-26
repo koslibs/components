@@ -1,0 +1,18 @@
+{
+    "chart-color-primary": {
+        "light": { "value": "#0B6B60" },
+        "dark": { "value": "#78CFC1" }
+    },
+    "chart-color-secondary": {
+        "light": { "value": "{color-neutral-900}" },
+        "dark": { "value": "{color-neutral-900}" }
+    },
+    "chart-color-gain": {
+        "light": { "value": "#0072B2" },
+        "dark": { "value": "#A9CCFF" }
+    },
+    "chart-color-loss": {
+        "light": { "value": "#D55E00" },
+        "dark": { "value": "{color-orange-700}" }
+    }
+}

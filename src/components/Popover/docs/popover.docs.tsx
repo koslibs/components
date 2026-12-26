@@ -48,8 +48,8 @@ const handleClose = () => setOpen(false);
     max-height: var(--popover-available-height, none);
     padding: var(--size-12);
     border-radius: var(--border-radius-8);
-    background: #212512;
-    color: #f5f3ec;
+    background: var(--color-neutral-1200);
+    color: var(--typography-color-primary-inverse);
     overflow: auto;
 }`;
 
@@ -146,8 +146,8 @@ function Documentation() {
                 документации ExampleSurface и не входит в Popover.
             </p>
             <p>
-                Тень задаёт сам Popover через --popover-shadow. По умолчанию используется 0 8px 24px
-                rgba(0, 0, 0, 0.16); переменную можно переопределить в CSS приложения.
+                Тень задаёт сам Popover через --popover-shadow. По умолчанию используется
+                --shadow-m. Для короткого списка передайте var(--shadow-s).
             </p>
             <Controls />
             <h2>Позиция и оформление</h2>

@@ -1,4 +1,3 @@
-@import '../../styles/theme.css';
 @import './vars.css';
 
 .component {
@@ -50,6 +49,31 @@
 
 .rounded {
     --status-radius: var(--status-rounded-radius);
+}
+
+.positive {
+    background-color: var(--status-color-positive-background);
+    color: var(--status-color-positive-foreground);
+}
+
+.attention {
+    background-color: var(--status-color-attention-background);
+    color: var(--status-color-attention-foreground);
+}
+
+.negative {
+    background-color: var(--status-color-negative-background);
+    color: var(--status-color-negative-foreground);
+}
+
+.info {
+    background-color: var(--status-color-info-background);
+    color: var(--status-color-info-foreground);
+}
+
+.neutral {
+    background-color: var(--status-color-neutral-background);
+    color: var(--status-color-neutral-foreground);
 }
 
 .green {

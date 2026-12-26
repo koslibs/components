@@ -1,15 +1,19 @@
 import type { Meta, StoryObj } from '@koslibs/builder/storybook';
 
-import { TypographyDocs } from './typography.docs';
+import { TypographyText } from '../text';
 
-import { TypographyText } from '..';
+import { roleSamples } from './role-samples';
+import { TypographyPlayground, type TypographyPlaygroundProps } from './typography-playground';
+import { TypographyTheme } from './typography-theme';
+import { TypographyDocs } from './typography.docs';
 
 const meta = {
     title: 'Components/Typography',
     component: TypographyText,
+    render: TypographyPlayground,
     tags: ['autodocs'],
     parameters: {
-        layout: 'centered',
+        layout: 'padded',
         docs: {
             page: TypographyDocs,
             description: {
@@ -18,18 +22,13 @@ const meta = {
             },
         },
     },
-    decorators: [
-        (Story) => (
-            <div style={{ width: 480, maxWidth: '100%' }}>
-                <Story />
-            </div>
-        ),
-    ],
     args: {
+        inverse: false,
+        interactive: false,
         children: 'GullEye — статистика и история раздач',
         size: 13,
         weight: 'regular',
-        color: 'primary',
+        color: 'inherit',
         tag: 'span',
         caps: false,
         monospaceNumbers: false,
@@ -49,8 +48,19 @@ const meta = {
         },
         color: {
             control: 'select',
-            options: ['inherit', 'primary', 'secondary', 'inverse', 'positive', 'negative'],
+            options: ['inherit', ...roleSamples.map(([color]) => color)],
             description: 'Семантический цвет. По умолчанию inherit.',
+        },
+        theme: {
+            control: 'inline-radio',
+            options: [undefined, 'light', 'dark'],
+            description:
+                'По умолчанию действует тема Storybook. Для локального примера выберите light или dark.',
+        },
+        inverse: { control: 'boolean', description: 'Контрастный вариант цвета в текущей теме.' },
+        interactive: {
+            control: 'boolean',
+            description: 'Наведение и нажатие для выбранной роли, кроме disabled и inherit.',
         },
         tag: {
             control: 'inline-radio',
@@ -68,9 +78,21 @@ const meta = {
         style: { control: 'object', description: 'Инлайн-стили корневого элемента.' },
         dataTestId: { control: 'text', description: 'Значение атрибута data-test-id.' },
     },
-} satisfies Meta<typeof TypographyText>;
+} satisfies Meta<TypographyPlaygroundProps>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+
+export const Light: Story = {
+    render: TypographyTheme,
+    args: { theme: 'light' },
+    parameters: { controls: { disable: true } },
+};
+
+export const Dark: Story = {
+    render: TypographyTheme,
+    args: { theme: 'dark' },
+    parameters: { controls: { disable: true } },
+};

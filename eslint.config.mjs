@@ -3,8 +3,18 @@ import react from '@koslibs/configs/eslint/react';
 import strictReact from '@koslibs/configs/eslint/react-strict';
 
 const strictFiles = [
+    'src/components/Button/button.tsx',
+    'src/components/Modal/modal.tsx',
+    'src/components/Popover/popover.tsx',
+    'src/components/Sidepanel/sidepanel.tsx',
+    'src/components/Space/space.tsx',
+    'src/components/Spinner/spinner.tsx',
+    'src/components/Skeleton/*.{ts,tsx}',
+    'src/components/Status/status.tsx',
+    'src/components/Tabs/tabs.tsx',
     'src/components/Chips/**/*.{ts,tsx}',
     'src/components/Switch/**/*.{ts,tsx}',
+    'src/components/Typography/**/*.{ts,tsx}',
     'src/components/Datepicker/utils/parse-date*.{ts,tsx}',
     'src/components/Datepicker/docs/datepicker.docs.tsx',
     'src/components/Datepicker/docs/datepicker-documentation.tsx',

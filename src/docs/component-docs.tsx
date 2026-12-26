@@ -1,6 +1,8 @@
 import { ArgTypes, Markdown, Source, Title } from '@koslibs/builder/storybook/blocks';
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 
+import colors from '../styles/colors.css?raw';
+import effects from '../styles/effects.css?raw';
 import globalVariables from '../styles/variables.css?raw';
 
 import styles from './component-docs.module.css';
@@ -18,14 +20,31 @@ type ComponentDocsProps = {
 const tabs = ['Документация', 'Разработчику', 'Обновления'];
 
 function cssVariables(sources: CssSource[]) {
-    const defaults = new Map<string, string>();
+    const light = new Map<string, string>();
+    const dark = new Map<string, string>();
     const used = new Map<string, { fallback: string; sources: Set<string> }>();
 
-    for (const source of sources) {
-        for (const match of source.content.matchAll(/(--[\w-]+)\s*:\s*([^;{}]+);/g)) {
-            defaults.set(match[1], match[2].trim());
+    for (const content of [
+        colors,
+        effects,
+        globalVariables,
+        ...sources.map((source) => source.content),
+    ]) {
+        for (const [, selector, declarations] of content.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+            const values = selector.includes('.koslibs-dark') ? dark : light;
+
+            for (const [, name, value] of declarations.matchAll(/(--[\w-]+)\s*:\s*([^;{}]+);/g)) {
+                if (!values.has(name)) {
+                    values.set(name, value.trim());
+                }
+            }
         }
-        for (const match of source.content.matchAll(/var\(\s*(--[\w-]+)\s*(?:,\s*([^)]*))?\)/g)) {
+    }
+
+    for (const source of sources) {
+        for (const match of source.content.matchAll(
+            /var\(\s*(--[\w-]+)\s*(?:,\s*([^()]*(?:\([^)]*\))?))?\)/g
+        )) {
             const value = used.get(match[1]) ?? {
                 fallback: match[2]?.trim() ?? '—',
                 sources: new Set<string>(),
@@ -39,7 +58,8 @@ function cssVariables(sources: CssSource[]) {
         .sort(([first], [second]) => first.localeCompare(second))
         .map(([name, value]) => ({
             name,
-            value: defaults.get(name) ?? value.fallback,
+            light: light.get(name) ?? value.fallback,
+            dark: dark.get(name) ?? light.get(name) ?? value.fallback,
             sources: [...value.sources].join(', '),
         }));
 }
@@ -55,10 +75,7 @@ export function ComponentDocs({
     const [activeTab, setActiveTab] = useState(0);
     const id = useId();
     const buttons = useRef<(HTMLButtonElement | null)[]>([]);
-    const variables = cssVariables([
-        { name: 'styles/variables.css', content: globalVariables },
-        ...cssSources,
-    ]);
+    const variables = cssVariables(cssSources);
 
     function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
         let next: number;
@@ -87,7 +104,7 @@ export function ComponentDocs({
         <>
             <Title />
             <div
-                className={styles.tabs}
+                className={`koslibs-light ${styles.tabs}`}
                 role="tablist"
                 aria-label={`Разделы документации ${componentName}`}
             >
@@ -140,7 +157,8 @@ export function ComponentDocs({
                                     <thead>
                                         <tr>
                                             <th>Переменная</th>
-                                            <th>По умолчанию</th>
+                                            <th>Light</th>
+                                            <th>Dark</th>
                                             <th>Используется в</th>
                                         </tr>
                                     </thead>
@@ -151,7 +169,10 @@ export function ComponentDocs({
                                                     <code>{variable.name}</code>
                                                 </td>
                                                 <td>
-                                                    <code>{variable.value}</code>
+                                                    <code>{variable.light}</code>
+                                                </td>
+                                                <td>
+                                                    <code>{variable.dark}</code>
                                                 </td>
                                                 <td>{variable.sources}</td>
                                             </tr>

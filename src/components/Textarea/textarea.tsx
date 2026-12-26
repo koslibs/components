@@ -19,6 +19,7 @@ import { TypographyText } from '../Typography/text';
 import { useAutosize } from './hooks/use-autosize';
 import type { TextareaProps } from './types';
 
+import scrollbarStyles from '../../styles/scrollbar.module.css';
 import styles from './index.module.css';
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
@@ -200,7 +201,11 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
                             disabled={disabled}
                             readOnly={readOnly}
                             onChange={handleChange}
-                            className={cn(styles.textarea, textareaClassName)}
+                            className={cn(
+                                styles.textarea,
+                                scrollbarStyles.scrollbar,
+                                textareaClassName
+                            )}
                             data-test-id={dataTestId}
                         />
                     </div>

@@ -5,8 +5,8 @@
     gap: var(--size-16);
     padding: var(--size-24);
     border-radius: var(--border-radius-12);
-    background: #f5f3ec;
-    color: #1c1a18;
+    background: var(--color-neutral-200);
+    color: var(--typography-color-primary);
     font: 14px/20px var(--font-primary);
 }
 

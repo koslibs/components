@@ -1,0 +1,50 @@
+{
+    "color-neutral-0": {
+        "light": { "value": "#FFFFFF" },
+        "dark": { "value": "#302D29" }
+    },
+    "color-neutral-100": {
+        "light": { "value": "#F9F9F6" },
+        "dark": { "value": "#34312D" }
+    },
+    "color-neutral-200": {
+        "light": { "value": "#F5F3EC" },
+        "dark": { "value": "#211F1D" }
+    },
+    "color-neutral-400": {
+        "light": { "value": "#EDE9DE" },
+        "dark": { "value": "#2A2825" }
+    },
+    "color-neutral-500": {
+        "light": { "value": "#E9E4D9" },
+        "dark": { "value": "#433D35" }
+    },
+    "color-neutral-600": {
+        "light": { "value": "#E0DBCE" },
+        "dark": { "value": "#4B453F" }
+    },
+    "color-neutral-700": {
+        "light": { "value": "#C8BEAA" },
+        "dark": { "value": "#766C60" }
+    },
+    "color-neutral-800": {
+        "light": { "value": "#9C8F7D" },
+        "dark": { "value": "#958778" }
+    },
+    "color-neutral-900": {
+        "light": { "value": "#736554" },
+        "dark": { "value": "#C0B4A4" }
+    },
+    "color-neutral-1000": {
+        "light": { "value": "#4A463F" },
+        "dark": { "value": "#D9CFC0" }
+    },
+    "color-neutral-1200": {
+        "light": { "value": "#1C1A18" },
+        "dark": { "value": "#F0EBE2" }
+    },
+    "color-neutral-transparent": {
+        "light": { "value": "transparent" },
+        "dark": { "value": "transparent" }
+    }
+}

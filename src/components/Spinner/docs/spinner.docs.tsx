@@ -49,7 +49,7 @@ function Documentation() {
             <h2>Playground</h2>
             <p>
                 Меняйте visible, size и style в Controls. Для изменения цвета передайте в style
-                объект с полем color, например {'{ "color": "#1679a3" }'}.
+                объект с полем color, например {'{ "color": "var(--typography-color-link)" }'}.
             </p>
             <Primary />
             <h2>Параметры</h2>
@@ -86,21 +86,21 @@ function Documentation() {
                 title="Цвет"
                 description="Градиент индикатора использует currentColor. Задайте style.color или собственный CSS-класс, чтобы изменить цвет под контекст действия."
             >
-                <Spinner visible style={{ color: '#1679a3' }} />
+                <Spinner visible style={{ color: 'var(--typography-color-link)' }} />
             </Example>
             <Example
                 name="on-dark"
-                title="Тёмный фон"
-                description="На тёмном фоне задайте светлый цвет, чтобы индикатор оставался различимым. В примере используется белый спиннер на фоне #121212."
+                title="Контрастный фон"
+                description="По умолчанию Spinner использует --color-neutral-1200. На контрастной поверхности используйте --typography-color-primary-inverse."
             >
                 <div
                     style={{
-                        background: '#121212',
+                        background: 'var(--color-neutral-1200)',
                         padding: 'var(--size-32)',
                         borderRadius: 'var(--border-radius-8)',
                     }}
                 >
-                    <Spinner visible style={{ color: '#ffffff' }} />
+                    <Spinner visible style={{ color: 'var(--typography-color-primary-inverse)' }} />
                 </div>
             </Example>
         </>

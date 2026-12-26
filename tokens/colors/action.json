@@ -1,0 +1,82 @@
+{
+    "action-color-primary": {
+        "light": { "value": "{color-orange-500}" },
+        "dark": { "value": "#D95300" }
+    },
+    "action-color-primary-hover": {
+        "light": { "value": "{color-orange-600}" },
+        "dark": { "value": "#C64B00" }
+    },
+    "action-color-primary-active": {
+        "light": { "value": "{color-orange-700}" },
+        "dark": { "value": "#B74604" }
+    },
+    "action-color-secondary": {
+        "light": { "value": "{color-neutral-600}" },
+        "dark": { "value": "{color-neutral-500}" }
+    },
+    "action-color-secondary-hover": {
+        "light": { "value": "#D5CDBC" },
+        "dark": { "value": "{color-neutral-600}" }
+    },
+    "action-color-secondary-active": {
+        "light": { "value": "{color-neutral-700}" },
+        "dark": { "value": "#5B534A" }
+    },
+    "action-color-accent": {
+        "light": { "value": "{color-gold-200}" },
+        "dark": { "value": "{color-gold-200}" }
+    },
+    "action-color-accent-hover": {
+        "light": { "value": "{color-gold-300}" },
+        "dark": { "value": "{color-gold-300}" }
+    },
+    "action-color-accent-active": {
+        "light": { "value": "{color-gold-400}" },
+        "dark": { "value": "{color-gold-400}" }
+    },
+    "action-color-transparent-hover": {
+        "light": { "value": "{color-neutral-500}" },
+        "dark": { "value": "{color-neutral-100}" }
+    },
+    "action-color-transparent-active": {
+        "light": { "value": "#DCD4C5" },
+        "dark": { "value": "{color-neutral-500}" }
+    },
+    "action-color-outlined-hover": {
+        "light": { "value": "#F2F3EA" },
+        "dark": { "value": "#3E3129" }
+    },
+    "action-color-outlined-active": {
+        "light": { "value": "#E5E7DB" },
+        "dark": { "value": "#513829" }
+    },
+    "action-color-disabled": {
+        "light": { "value": "#CFD1CB" },
+        "dark": { "value": "{color-neutral-100}" }
+    },
+    "action-color-highlight-hover": {
+        "light": { "value": "#F8ECD2" },
+        "dark": { "value": "#3C3429" }
+    },
+    "action-color-highlight-active": {
+        "light": { "value": "#FAE6BA" },
+        "dark": { "value": "#54442F" }
+    },
+    "action-color-selected": {
+        "light": { "value": "{color-gold-200}" },
+        "dark": { "value": "{color-gold-200}" }
+    },
+    "action-color-selected-hover": {
+        "light": { "value": "{color-gold-300}" },
+        "dark": { "value": "{color-gold-300}" }
+    },
+    "action-color-selected-active": {
+        "light": { "value": "{color-gold-400}" },
+        "dark": { "value": "{color-gold-400}" }
+    },
+    "action-color-selected-disabled": {
+        "light": { "value": "#F7E6C2" },
+        "dark": { "value": "#4C3D2B" }
+    }
+}

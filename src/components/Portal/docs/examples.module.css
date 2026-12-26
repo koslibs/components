@@ -13,7 +13,7 @@
 .target {
     min-height: 88px;
     padding: var(--size-16);
-    border: 1px dashed #858981;
+    border: 1px dashed var(--border-color-strong);
     border-radius: var(--border-radius-8);
 }
 
@@ -22,6 +22,6 @@
     gap: var(--size-8);
     padding: var(--size-12);
     border-radius: var(--border-radius-8);
-    background: #f5f3ec;
-    color: #1c1a18;
+    background: var(--color-neutral-200);
+    color: var(--typography-color-primary);
 }

@@ -4,8 +4,8 @@ import { forwardRef, useContext, type HTMLAttributes } from 'react';
 import { useDataTestId } from '../../../../hooks/use-data-test-id';
 import { SidepanelContext } from '../../context';
 
+import scrollbarStyles from '../../../../styles/scrollbar.module.css';
 import layoutStyles from '../../index.module.css';
-import scrollbarStyles from '../../scrollbar.module.css';
 import styles from './index.module.css';
 
 export type ContentProps = HTMLAttributes<HTMLDivElement> & {

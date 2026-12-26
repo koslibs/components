@@ -22,7 +22,20 @@ export type StatusProps = Omit<HTMLAttributes<HTMLSpanElement>, 'children' | 'co
      * Цвет фона, подписи и аддонов.
      * @default 'grey'
      */
-    color?: 'green' | 'orange' | 'red' | 'blue' | 'grey' | 'teal' | 'purple' | 'sand';
+    color?:
+        | 'green'
+        | 'orange'
+        | 'red'
+        | 'blue'
+        | 'grey'
+        | 'teal'
+        | 'purple'
+        | 'sand'
+        | 'positive'
+        | 'attention'
+        | 'negative'
+        | 'info'
+        | 'neutral';
 
     /**
      * Короткая подпись статуса. При ограничении ширины сокращается многоточием.
