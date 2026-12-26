@@ -2,6 +2,7 @@ export { Button } from './components/Button';
 export type { ButtonProps } from './components/Button';
 export { IconButton, type IconButtonProps } from './components/IconButton';
 export { Dropzone, type DropzoneProps } from './components/Dropzone';
+export { Plate, type PlateProps } from './components/Plate';
 export { Chips, Chip } from './components/Chips';
 export type {
     ChipsProps,

@@ -330,6 +330,25 @@ export const importCases = [
         },
     },
     {
+        component: 'Plate',
+        render: '<Plate view="attention" title="IMPORT_TEST_PLATE" foldable>Details</Plate>',
+        includes: {
+            js: [/IMPORT_TEST_PLATE/, /TypographyText/, /IconButton/, /defaultFolded/],
+            css: [
+                /var\(--plate-color-attention-background\)/,
+                /var\(--plate-color-attention-accent\)/,
+                /var\(--plate-color-control-hover\)/,
+                /var\(--plate-color-focus\)/,
+                /var\(--shadow-s\)/,
+                /@font-face/,
+            ],
+        },
+        excludes: {
+            js: [/displayName\s*=\s*["'](?:Select|Modal|Sidepanel)["']/],
+            css: [/--select-/, /--modal-/, /--sidepanel-/],
+        },
+    },
+    {
         component: 'Dropzone',
         render: '<Dropzone title="IMPORT_TEST_DROPZONE" accept=".txt" multiple={false} />',
         includes: {

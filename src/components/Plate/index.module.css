@@ -1,0 +1,178 @@
+.component {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--size-12);
+    width: 100%;
+    min-width: 0;
+    min-height: var(--size-56);
+    padding: var(--size-12);
+    color: var(--plate-color-text);
+    background-color: var(--plate-background);
+    overflow-wrap: anywhere;
+}
+
+.common {
+    --plate-background: var(--plate-color-common-background);
+    --plate-accent: var(--plate-color-common-accent);
+}
+
+.positive {
+    --plate-background: var(--plate-color-positive-background);
+    --plate-accent: var(--plate-color-positive-accent);
+}
+
+.negative {
+    --plate-background: var(--plate-color-negative-background);
+    --plate-accent: var(--plate-color-negative-accent);
+}
+
+.attention {
+    --plate-background: var(--plate-color-attention-background);
+    --plate-accent: var(--plate-color-attention-accent);
+}
+
+.custom {
+    --plate-background: var(--plate-color-custom-background);
+    --plate-accent: var(--plate-color-custom-accent);
+}
+
+.rounded {
+    border-radius: var(--border-radius-8);
+}
+
+.border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    border-left: var(--size-2) solid var(--plate-accent);
+}
+
+.rounded.border::before {
+    border: 1px solid var(--plate-accent);
+}
+
+.shadow {
+    box-shadow: var(--shadow-s);
+}
+
+.addon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--size-32);
+    height: var(--size-32);
+    color: var(--plate-accent);
+
+    & > svg {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+.body {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--size-12);
+    min-width: 0;
+}
+
+.message {
+    display: flex;
+    flex: 1 1 280px;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    min-height: var(--size-32);
+}
+
+.limited .title,
+.limited .description {
+    max-width: 560px;
+}
+
+.title {
+    display: flex;
+    align-items: flex-start;
+}
+
+.title .bold {
+    line-height: 19px;
+}
+
+.title .light,
+.message .description {
+    line-height: 17px;
+}
+
+label.title {
+    cursor: pointer;
+}
+
+.title + .description {
+    margin-top: var(--size-4);
+}
+
+.message .secondary {
+    color: var(--plate-color-secondary-text);
+}
+
+.actions {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: var(--size-8);
+    max-width: 100%;
+
+    & > button {
+        max-width: 100%;
+    }
+}
+
+.title + .bottom,
+.description + .bottom {
+    margin-top: var(--size-12);
+}
+
+.component .control {
+    background-color: var(--color-neutral-transparent);
+    color: var(--typography-color-secondary);
+}
+
+.control > svg {
+    transition: transform 0.1s ease-in-out;
+}
+
+.expanded > svg {
+    transform: rotate(180deg);
+}
+
+@media (hover: hover) {
+    .component .control:hover {
+        background-color: var(--plate-color-control-hover);
+        color: var(--typography-color-secondary-hover);
+    }
+}
+
+.component .control:active {
+    background-color: var(--plate-color-control-active);
+    color: var(--typography-color-secondary-active);
+}
+
+.component .control:focus-visible {
+    outline: var(--size-2) solid var(--plate-color-focus);
+    outline-offset: var(--size-2-neg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .component .control,
+    .control > svg {
+        transition: none;
+    }
+}

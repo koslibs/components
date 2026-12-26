@@ -6,6 +6,7 @@ const strictFiles = [
     'src/components/Button/button.tsx',
     'src/components/IconButton/**/*.{ts,tsx}',
     'src/components/Dropzone/**/*.{ts,tsx}',
+    'src/components/Plate/**/*.{ts,tsx}',
     'src/components/Modal/modal.tsx',
     'src/components/Popover/popover.tsx',
     'src/components/Sidepanel/sidepanel.tsx',

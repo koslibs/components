@@ -1,0 +1,42 @@
+.stack,
+.layout,
+.pair,
+.grid,
+.controls,
+.actions {
+    display: grid;
+    gap: var(--size-16) var(--size-24);
+    min-width: 0;
+    align-items: start;
+}
+
+.stack {
+    max-width: 868px;
+}
+
+.layout {
+    max-width: 1104px;
+}
+
+.pair {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+}
+
+.grid,
+.controls {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.controls {
+    max-width: 1224px;
+}
+
+.actions {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 760px;
+}
+
+.narrow {
+    width: 100%;
+    max-width: 320px;
+}
