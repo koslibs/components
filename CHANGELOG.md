@@ -1,5 +1,11 @@
 # @koslibs/components
 
+## 3.2.0
+
+### Minor Changes
+
+- [`70061ce`](https://github.com/koslibs/components/commit/70061ceda2906f18017cebce974eb10c37415074) Thanks [@holypower777](https://github.com/holypower777)! - Добавлен `Dropzone` для выбора и перетаскивания файлов в Light и Dark. `onFiles` передаёт все файлы приложению для проверки. Через `error` приложение показывает ошибку, а через необязательный `getDragError` — подсказку во время переноса.
+
 ## 3.1.0
 
 ### Minor Changes
